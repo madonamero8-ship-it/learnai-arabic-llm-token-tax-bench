@@ -1,0 +1,41 @@
+name: Arabic LLM Token Tax Benchmark CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test-and-benchmark:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Run full pytest suite (real tiktoken + invariants + brand checks)
+        run: python -m pytest -v
+
+      - name: Smoke-test CLI benchmark & chart regeneration
+        run: |
+          python -m arabic_token_tax.benchmark --out-dir /tmp/bench_ci_smoke --charts
+          test -f /tmp/bench_ci_smoke/results/benchmark_2026.json
+          test -f /tmp/bench_ci_smoke/results/summary.md
+          test -f /tmp/bench_ci_smoke/charts/token_tax_by_vertical.svg
+          test -f /tmp/bench_ci_smoke/charts/optimizer_savings_breakdown.svg
+          test -f /tmp/bench_ci_smoke/charts/gcc_monthly_cost_savings.svg

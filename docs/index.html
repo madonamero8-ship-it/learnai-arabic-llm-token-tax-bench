@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabic LLM Token Tax &amp; Enterprise Cost Benchmark 2026 | Learn AI Academy</title>
+  <meta name="description" content="100% real OpenAI tiktoken (cl100k_base 3.40x &amp; o200k_base 1.66x) benchmark across 60 paired EN/AR MENA enterprise docs, live zero-dependency Arabic token optimizer, and USD/SAR/AED/QAR/EGP LLM cost calculator." />
+  <meta property="og:title" content="Arabic LLM Token Tax &amp; Enterprise Cost Benchmark 2026" />
+  <meta property="og:description" content="60 paired EN/AR docs measured with OpenAI tiktoken: 3.40x cl100k_base &amp; 1.66x o200k_base token tax, up to -85.96% JSON payload savings, and live GCC/Egypt FinOps calculator." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://arabic-token-tax-bench.madonamero8.workers.dev" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ScholarlyArticle", "headline": "Arabic LLM Token Tax & Enterprise Cost Benchmark 2026", "author": {"@type": "Person", "name": "Eng. Ibrahim Elghazaly", "jobTitle": "AI Solutions Lead @ ELARABY Group | Founder @ Learn AI Academy", "url": "https://tantajobs.com"}, "publisher": {"@type": "Organization", "name": "Learn AI Academy", "url": "https://tantajobs.com"}, "datePublished": "2026-12-13", "license": "https://opensource.org/licenses/MIT", "url": "https://arabic-token-tax-bench.madonamero8.workers.dev", "sameAs": "https://github.com/madonamero8-ship-it/learnai-arabic-llm-token-tax-bench"}, {"@type": "SoftwareApplication", "name": "Arabic LLM Token Tax Calculator & Zero-Dependency Optimizer", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-token-tax-bench.madonamero8.workers.dev", "softwareVersion": "1.0.0"}]}</script>
+  <style>
+    :root {
+      --bg: #060d1f;
+      --bg-2: #0a152e;
+      --panel: #0e1c3a;
+      --panel-2: #122449;
+      --border: #1e3563;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #0ea5e9;
+      --teal: #14b8a6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 15% 0%, #0f244f 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: "Inter", "Cairo", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    html[dir="rtl"] body { font-family: "Cairo", "Inter", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 18px 16px 64px; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(14, 28, 58, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--teal));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #031126;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; color: #f8fafc; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--cyan); color: #fff; text-decoration: none; }
+    .pill-btn.primary {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .hero {
+      margin-top: 22px;
+      padding: 28px 24px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(14, 28, 58, 0.95), rgba(8, 17, 38, 0.96));
+      border: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc { color: #cbd5e1; max-width: 880px; font-size: 15px; margin: 0 0 20px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      padding: 15px 16px;
+      border-radius: 13px;
+      background: rgba(18, 36, 73, 0.72);
+      border: 1px solid var(--border);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0 2px; }
+    .kpi-sub { font-size: 12px; color: #94a3b8; }
+    .c-rose { color: #fb7185; }
+    .c-amber { color: #fbbf24; }
+    .c-teal { color: #2dd4bf; }
+    .c-cyan { color: #38bdf8; }
+    .c-emerald { color: #34d399; }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 16px;
+      padding: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      padding: 11px 16px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.04); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(20, 184, 166, 0.22));
+      border-color: rgba(14, 165, 233, 0.55);
+      color: #f8fafc;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; color: #f8fafc; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; color: #f1f5f9; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(30, 53, 99, 0.85);
+      text-align: left;
+      white-space: nowrap;
+    }
+    html[dir="rtl"] th, html[dir="rtl"] td { text-align: right; }
+    th { color: #93c5fd; font-weight: 700; background: rgba(10, 21, 46, 0.65); font-size: 12.5px; }
+    tr:hover td { background: rgba(14, 165, 233, 0.06); }
+
+    .callout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .callout {
+      padding: 16px 18px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(18, 36, 73, 0.6);
+    }
+    .callout.warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.08); }
+    .callout.tip { border-color: rgba(20, 184, 166, 0.45); background: rgba(20, 184, 166, 0.08); }
+
+    .svg-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+
+    .controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+    select, input[type="range"], textarea {
+      background: var(--bg-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+    }
+    select { padding: 9px 12px; font-size: 13.5px; }
+    textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 13px;
+      font-size: 14px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+    .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .code-box {
+      background: #071024;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .chip {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover, .chip.active { border-color: var(--cyan); color: #fff; background: rgba(14, 165, 233, 0.2); }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .ccy-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ccy-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .ccy-btn.active { background: var(--cyan); color: #031126; border-color: var(--cyan); }
+
+    footer {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: rgba(14, 28, 58, 0.72);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0d9488;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">LAI</div>
+        <div>
+          <div class="brand-title" data-en="Arabic LLM Token Tax Benchmark 2026" data-ar="معيار ضريبة التوكنز العربية للنماذج اللغوية ٢٠٢٦">Arabic LLM Token Tax Benchmark 2026</div>
+          <div class="brand-sub" data-en="Learn AI Academy · Official OpenAI tiktoken v0.14.0 · 60 Paired MENA Docs" data-ar="أكاديمية Learn AI · قياسات tiktoken الفعلية v0.14.0 · ٦٠ وثيقة مؤسسية مزدوجة">Learn AI Academy · Official OpenAI tiktoken v0.14.0 · 60 Paired MENA Docs</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="pill-btn" href="https://github.com/madonamero8-ship-it/learnai-arabic-llm-token-tax-bench" target="_blank" rel="noopener">GitHub MIT</a>
+        <a class="pill-btn" href="https://arabic-token-tax-bench.madonamero8.workers.dev/api/benchmark.json" target="_blank" rel="noopener">/api/benchmark.json</a>
+        <a class="pill-btn" href="https://arabic-token-tax-bench.madonamero8.workers.dev/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a>
+        <button id="langToggle" class="pill-btn primary" type="button">العربية / AR</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow" data-en="100% REAL TIKTOKEN MEASUREMENTS · ZERO FABRICATED ESTIMATES" data-ar="قياسات TIKTOKEN فعلية ١٠٠٪ · بدون أي أرقام تقديرية">100% REAL TIKTOKEN MEASUREMENTS · ZERO FABRICATED ESTIMATES</div>
+      <h1 data-en="Arabic LLM Token Tax &amp; Enterprise Cost Benchmark 2026" data-ar="ضريبة التوكنز العربية وتكلفة الذكاء الاصطناعي للمؤسسات ٢٠٢٦">Arabic LLM Token Tax &amp; Enterprise Cost Benchmark 2026</h1>
+      <p class="hero-desc" data-en="Empirical cl100k_base &amp; o200k_base measurements across 60 semantically paired English/Arabic documents (Saudi Tadawul, SDAIA PDPL, GCC Contracts, WhatsApp CRM, NPHIES Healthcare &amp; SAP/ZATCA ERP JSON) + a zero-dependency Python optimizer and GCC/Egypt FinOps calculator." data-ar="قياسات فعلية لمُرمِّزات cl100k_base وo200k_base عبر ٦٠ وثيقة مؤسسية مزدوجة (تداول، سدايا PDPL، العقود التجارية، واتساب CRM، مطالبات نفيس، وبيانات SAP/زاتكا) مع مكتبة تحسين مجانية بدون اعتماديات وحاسبة تكلفة للخليج ومصر.">Empirical cl100k_base &amp; o200k_base measurements across 60 semantically paired English/Arabic documents (Saudi Tadawul, SDAIA PDPL, GCC Contracts, WhatsApp CRM, NPHIES Healthcare &amp; SAP/ZATCA ERP JSON) + a zero-dependency Python optimizer and GCC/Egypt FinOps calculator.</p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-en="cl100k_base Token Tax (GPT-4 / Embed-3)" data-ar="ضريبة cl100k_base (GPT-4 / التضمين)">cl100k_base Token Tax (GPT-4 / Embed-3)</div>
+          <div class="kpi-val mono c-rose">3.40x</div>
+          <div class="kpi-sub">17,248 AR vs 5,079 EN · Max 4.84x</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-en="o200k_base Token Tax (GPT-4o / o1 / 4.1)" data-ar="ضريبة o200k_base (GPT-4o / 4.1)">o200k_base Token Tax (GPT-4o / o1 / 4.1)</div>
+          <div class="kpi-val mono c-amber">1.66x</div>
+          <div class="kpi-sub">8,297 AR vs 5,006 EN · Max 2.34x</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-en="Zero-Dep Prose Optimizer Savings" data-ar="توفير المحسّن المجاني للنصوص">Zero-Dep Prose Optimizer Savings</div>
+          <div class="kpi-val mono c-teal">-13.51% / -13.11%</div>
+          <div class="kpi-sub">Safe: -13.33% cl100k · -12.99% o200k (Contracts -25.07%)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-en="ReAct / ERP JSON Payload Savings" data-ar="توفير بيانات JSON لوكلاء ReAct">ReAct / ERP JSON Payload Savings</div>
+          <div class="kpi-val mono c-emerald">-54.99% to -85.96%</div>
+          <div class="kpi-sub">Fixes 8.46x Python json.dumps ensure_ascii trap</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" role="tablist">
+      <button class="tab-btn active" data-tab="tab-bench" role="tab" data-en="1. 60-Doc Empirical Benchmark" data-ar="١. معيار الـ ٦٠ وثيقة الفعلي">1. 60-Doc Empirical Benchmark</button>
+      <button class="tab-btn" data-tab="tab-opt" role="tab" data-en="2. Live Arabic Token Optimizer" data-ar="٢. محسّن التوكنز العربي المباشر">2. Live Arabic Token Optimizer</button>
+      <button class="tab-btn" data-tab="tab-calc" role="tab" data-en="3. GCC &amp; Egypt Cost Calculator" data-ar="٣. حاسبة تكلفة الخليج ومصر">3. GCC &amp; Egypt Cost Calculator</button>
+    </nav>
+
+    <!-- TAB 1: EMPIRICAL BENCHMARK DASHBOARD -->
+    <section id="tab-bench" class="tab-panel active">
+      <div class="callout-grid">
+        <div class="callout warn">
+          <h3 data-en="Discovery #1: The 8.46x Python json.dumps Escape Trap" data-ar="اكتشاف ١: فخ 8.46x في json.dumps الافتراضي بـ Python">Discovery #1: The 8.46x Python json.dumps Escape Trap</h3>
+          <p class="muted" style="margin:0" data-en="Leaving json.dumps(payload, indent=2) at Python's default ensure_ascii=True converts every Arabic character into \u06xx (8,889 o200k tokens vs 1,051 English = 8.46x). Using dumps_compact_json() cuts tokens by -85.96% (o200k) and -81.55% (cl100k) — and -54.99% / -45.74% even against UTF-8 pretty JSON." data-ar="استخدام json.dumps الافتراضي في Python (ensure_ascii=True) يحوّل كل حرف عربي إلى \u06xx مما يضاعف التوكنز إلى 8.46x. دالة dumps_compact_json() تخفض التوكنز بنسبة -85.96% على o200k و-81.55% على cl100k.">Leaving json.dumps(payload, indent=2) at Python's default ensure_ascii=True converts every Arabic character into \u06xx (8,889 o200k tokens vs 1,051 English = 8.46x). Using dumps_compact_json() cuts tokens by -85.96% (o200k) and -81.55% (cl100k) — and -54.99% / -45.74% even against UTF-8 pretty JSON.</p>
+        </div>
+        <div class="callout tip">
+          <h3 data-en="Discovery #2: The o200k_base Alef-Hamza Normalization Trap" data-ar="اكتشاف ٢: فخ توحيد الألف والهمزة على o200k_base">Discovery #2: The o200k_base Alef-Hamza Normalization Trap</h3>
+          <p class="muted" style="margin:0" data-en="Blindly stripping Hamza (أ/إ/آ -> ا) slightly helps legacy cl100k_base (-14.16% vs -13.51%), but HURTS modern o200k_base (-12.27% vs -13.11%, +70 wasted tokens) because o200k_base learned BPE merges for correctly spelled Arabic words (إلى، أن، أو). Our optimizer preserves Hamza by default." data-ar="حذف الهمزة عشوائياً (أ/إ/آ -> ا) يساعد cl100k_base قليلاً لكنه يضر o200k_base (+70 توكن إضافي) لأن GPT-4o تعلّم دمج الكلمات المهموزة الصحيحة (إلى، أن، أو). لذلك يحافظ المحسّن على الهمزة افتراضياً.">Blindly stripping Hamza (أ/إ/آ -&gt; ا) slightly helps legacy cl100k_base (-14.16% vs -13.51%), but HURTS modern o200k_base (-12.27% vs -13.11%, +70 wasted tokens) because o200k_base learned BPE merges for correctly spelled Arabic words (إلى، أن، أو). Our optimizer preserves Hamza by default.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-en="6 MENA Enterprise Verticals — Exact OpenAI tiktoken Measurements" data-ar="٦ قطاعات مؤسسية في الشرق الأوسط — قياسات tiktoken الفعلية">6 MENA Enterprise Verticals — Exact OpenAI tiktoken Measurements</h2>
+        <p class="muted" data-en="Click any vertical below to filter the bilingual document inspector and verify exact EN vs. AR Raw vs. AR Optimized token counts." data-ar="اختر أي قطاع أدناه لاستعراض الوثائق المزدوجة ومقارنة عدد التوكنز الفعلي قبل وبعد التحسين.">Click any vertical below to filter the bilingual document inspector and verify exact EN vs. AR Raw vs. AR Optimized token counts.</p>
+        <div class="controls-row" id="verticalFilterBar"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Enterprise Vertical" data-ar="القطاع المؤسسي">Enterprise Vertical</th>
+                <th>cl100k Tax</th>
+                <th>o200k Tax</th>
+                <th>UTF-8 Ratio</th>
+                <th data-en="Safe Cut (cl100k / o200k)" data-ar="توفير الآمن (cl100k / o200k)">Safe Cut (cl100k / o200k)</th>
+                <th data-en="Agg Cut (cl100k / o200k)" data-ar="توفير القوي (cl100k / o200k)">Agg Cut (cl100k / o200k)</th>
+              </tr>
+            </thead>
+            <tbody id="verticalTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-en="Paired Document Inspector (Exact Real tiktoken Counts)" data-ar="مستعرض الوثائق المزدوجة (أرقام tiktoken الفعلية)">Paired Document Inspector (Exact Real tiktoken Counts)</h2>
+        <div class="controls-row">
+          <select id="sampleDocSelect" style="flex:1; min-width:260px;"></select>
+        </div>
+        <div id="sampleDocMeta" class="controls-row" style="gap:8px;"></div>
+        <div class="split-2">
+          <div>
+            <h3 data-en="English Semantic Baseline" data-ar="النص الإنجليزي المرجعي">English Semantic Baseline</h3>
+            <div id="inspEn" class="code-box" dir="ltr"></div>
+          </div>
+          <div>
+            <h3 data-en="Arabic Raw (Enterprise Export)" data-ar="النص العربي الخام (تصدير المؤسسات)">Arabic Raw (Enterprise Export)</h3>
+            <div id="inspArRaw" class="code-box" dir="rtl"></div>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <h3 data-en="Arabic Optimized (Zero-Dep Safe Mode)" data-ar="النص العربي المُحسَّن (الوضع الآمن)">Arabic Optimized (Zero-Dep Safe Mode)</h3>
+          <div id="inspArOpt" class="code-box" dir="rtl" style="border-color: rgba(20,184,166,0.5);"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-en="Publication-Grade Benchmark Charts" data-ar="الرسوم البيانية المعتمدة للمعيار">Publication-Grade Benchmark Charts</h2>
+        <div class="svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Arabic LLM Token Tax Across 6 MENA Enterprise Verticals (2026)">
+  <defs>
+    <style>
+      .t-title { font: 700 21px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #0B1F3A; }
+      .t-sub { font: 500 13px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #475569; }
+      .t-axis { font: 600 12px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #334155; }
+      .t-tick { font: 500 11.5px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; fill: #64748B; }
+      .t-val { font: 700 12px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+      .t-leg { font: 600 12.5px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #1E293B; }
+      .t-foot { font: 500 11px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #64748B; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0B1F3A"/>
+  <text x="36" y="42" class="t-title">Arabic LLM Token Tax Across 6 MENA Enterprise Verticals (2026)</text>
+  <text x="36" y="64" class="t-sub">Exact OpenAI tiktoken v0.14.0 multiplier vs. semantically identical English baseline (1.00x = parity · 60 paired docs)</text>
+  <rect x="36" y="81" width="14" height="14" rx="3" fill="#0B1F3A"/>
+  <text x="58" y="93" class="t-leg">cl100k_base (GPT-4 / text-embedding-3) · Overall 3.40x</text>
+  <rect x="465" y="81" width="14" height="14" rx="3" fill="#0D9488"/>
+  <text x="487" y="93" class="t-leg">o200k_base (GPT-4o / o1 / o3 / GPT-4.1) · Overall 1.66x</text>
+  <line x1="235.0" y1="122" x2="235.0" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="235.0" y="498" text-anchor="middle" class="t-tick">0.0x</text>
+  <line x1="379.4" y1="122" x2="379.4" y2="478" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="379.4" y="498" text-anchor="middle" class="t-tick" fill="#DC2626">1.0x (EN)</text>
+  <line x1="523.9" y1="122" x2="523.9" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="523.9" y="498" text-anchor="middle" class="t-tick">2.0x</text>
+  <line x1="668.3" y1="122" x2="668.3" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="668.3" y="498" text-anchor="middle" class="t-tick">3.0x</text>
+  <line x1="812.8" y1="122" x2="812.8" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="812.8" y="498" text-anchor="middle" class="t-tick">4.0x</text>
+  <line x1="885.0" y1="122" x2="885.0" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="885.0" y="498" text-anchor="middle" class="t-tick">4.5x</text>
+  <rect x="36" y="125.0" width="888" height="53.3" rx="6" fill="#F8FAFC"/>
+  <text x="221" y="149.7" text-anchor="end" class="t-axis">Financial Filings</text>
+  <text x="221" y="165.7" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="131.7" width="488.7" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="731.7" y="145.2" class="t-val" fill="#0B1F3A">3.38x</text>
+  <rect x="235" y="153.7" width="223.3" height="18" rx="4" fill="#0D9488"/>
+  <text x="466.3" y="167.2" class="t-val" fill="#0D9488">1.55x</text>
+  <text x="221" y="209.0" text-anchor="end" class="t-axis">Regulatory &amp; PDPL</text>
+  <text x="221" y="225.0" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="191.0" width="541.3" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="784.3" y="204.5" class="t-val" fill="#0B1F3A">3.75x</text>
+  <rect x="235" y="213.0" width="254.3" height="18" rx="4" fill="#0D9488"/>
+  <text x="497.3" y="226.5" class="t-val" fill="#0D9488">1.76x</text>
+  <rect x="36" y="243.7" width="888" height="53.3" rx="6" fill="#F8FAFC"/>
+  <text x="221" y="268.3" text-anchor="end" class="t-axis">Commercial Contracts</text>
+  <text x="221" y="284.3" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="250.3" width="592.8" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="835.8" y="263.8" class="t-val" fill="#0B1F3A">4.10x</text>
+  <rect x="235" y="272.3" width="283.9" height="18" rx="4" fill="#0D9488"/>
+  <text x="526.9" y="285.8" class="t-val" fill="#0D9488">1.97x</text>
+  <text x="221" y="327.7" text-anchor="end" class="t-axis">WhatsApp &amp; CRM</text>
+  <text x="221" y="343.7" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="309.7" width="467.0" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="710.0" y="323.2" class="t-val" fill="#0B1F3A">3.23x</text>
+  <rect x="235" y="331.7" width="233.0" height="18" rx="4" fill="#0D9488"/>
+  <text x="476.0" y="345.2" class="t-val" fill="#0D9488">1.61x</text>
+  <rect x="36" y="362.3" width="888" height="53.3" rx="6" fill="#F8FAFC"/>
+  <text x="221" y="387.0" text-anchor="end" class="t-axis">Healthcare Claims</text>
+  <text x="221" y="403.0" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="369.0" width="407.6" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="650.6" y="382.5" class="t-val" fill="#0B1F3A">2.82x</text>
+  <rect x="235" y="391.0" width="219.4" height="18" rx="4" fill="#0D9488"/>
+  <text x="462.4" y="404.5" class="t-val" fill="#0D9488">1.52x</text>
+  <text x="221" y="446.3" text-anchor="end" class="t-axis">ERP &amp; Agent JSON</text>
+  <text x="221" y="462.3" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="428.3" width="487.6" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="730.6" y="441.8" class="t-val" fill="#0B1F3A">3.38x</text>
+  <rect x="235" y="450.3" width="237.1" height="18" rx="4" fill="#0D9488"/>
+  <text x="480.1" y="463.8" class="t-val" fill="#0D9488">1.64x</text>
+  <line x1="36" y1="522" x2="924" y2="522" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="544" class="t-foot">Source: Empirical tiktoken v0.14.0 benchmark (results/benchmark_2026.json). Higher bar = higher Arabic token overhead vs English.</text>
+  <text x="924" y="544" text-anchor="end" class="t-foot">Learn AI Academy · Eng. Ibrahim Elghazaly · tantajobs.com</text>
+</svg>
+</div>
+        <div class="svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="Zero-Dependency Arabic Token Optimizer: Empirical Token Savings (%)">
+  <defs>
+    <style>
+      .t-title { font: 700 21px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #0B1F3A; }
+      .t-sub { font: 500 13px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #475569; }
+      .t-axis { font: 600 12px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #334155; }
+      .t-tick { font: 500 11.5px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; fill: #64748B; }
+      .t-val { font: 700 12px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+      .t-leg { font: 600 12.5px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #1E293B; }
+      .t-foot { font: 500 11px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #64748B; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="580" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0B1F3A"/>
+  <text x="36" y="42" class="t-title">Zero-Dependency Arabic Token Optimizer: Empirical Token Savings (%)</text>
+  <text x="36" y="64" class="t-sub">Real tiktoken token reduction across 6 prose verticals + structured ERP/ReAct JSON tool payloads</text>
+  <rect x="36" y="81" width="14" height="14" rx="3" fill="#0284C7"/>
+  <text x="58" y="93" class="t-leg">cl100k_base Savings (Prose Agg: -13.51% · JSON: -54.99%)</text>
+  <rect x="520" y="81" width="14" height="14" rx="3" fill="#0D9488"/>
+  <text x="542" y="93" class="t-leg">o200k_base Savings (Prose Agg: -13.11% · JSON: -45.74%)</text>
+  <line x1="235.0" y1="120" x2="235.0" y2="496" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="235.0" y="516" text-anchor="middle" class="t-tick">-0%</text>
+  <line x1="363.0" y1="120" x2="363.0" y2="496" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="363.0" y="516" text-anchor="middle" class="t-tick">-20%</text>
+  <line x1="491.0" y1="120" x2="491.0" y2="496" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="491.0" y="516" text-anchor="middle" class="t-tick">-40%</text>
+  <line x1="619.0" y1="120" x2="619.0" y2="496" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="619.0" y="516" text-anchor="middle" class="t-tick">-60%</text>
+  <line x1="747.0" y1="120" x2="747.0" y2="496" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="747.0" y="516" text-anchor="middle" class="t-tick">-80%</text>
+  <line x1="875.0" y1="120" x2="875.0" y2="496" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="875.0" y="516" text-anchor="middle" class="t-tick">-100%</text>
+  <rect x="36" y="122.0" width="888" height="43.0" rx="5" fill="#F8FAFC"/>
+  <text x="221" y="142.5" text-anchor="end" class="t-axis">Financial Filings</text>
+  <text x="221" y="156.5" text-anchor="end" class="t-tick">Prose (Aggressive)</text>
+  <rect x="235" y="128.0" width="91.5" height="14" rx="3.5" fill="#0284C7"/>
+  <text x="334.5" y="139.0" class="t-val" fill="#0284C7">-14.29%</text>
+  <rect x="235" y="145.0" width="56.9" height="14" rx="3.5" fill="#0D9488"/>
+  <text x="299.9" y="156.0" class="t-val" fill="#0D9488">-8.89%</text>
+  <rect x="36" y="169.0" width="888" height="43.0" rx="5" fill="#FFFFFF"/>
+  <text x="221" y="189.5" text-anchor="end" class="t-axis">Regulatory &amp; PDPL</text>
+  <text x="221" y="203.5" text-anchor="end" class="t-tick">Prose (Aggressive)</text>
+  <rect x="235" y="175.0" width="52.2" height="14" rx="3.5" fill="#0284C7"/>
+  <text x="295.2" y="186.0" class="t-val" fill="#0284C7">-8.16%</text>
+  <rect x="235" y="192.0" width="76.2" height="14" rx="3.5" fill="#0D9488"/>
+  <text x="319.2" y="203.0" class="t-val" fill="#0D9488">-11.91%</text>
+  <rect x="36" y="216.0" width="888" height="43.0" rx="5" fill="#F8FAFC"/>
+  <text x="221" y="236.5" text-anchor="end" class="t-axis">Commercial Contracts</text>
+  <text x="221" y="250.5" text-anchor="end" class="t-tick">Prose (Aggressive)</text>
+  <rect x="235" y="222.0" width="138.9" height="14" rx="3.5" fill="#0284C7"/>
+  <text x="381.9" y="233.0" class="t-val" fill="#0284C7">-21.71%</text>
+  <rect x="235" y="239.0" width="160.4" height="14" rx="3.5" fill="#0D9488"/>
+  <text x="403.4" y="250.0" class="t-val" fill="#0D9488">-25.07%</text>
+  <rect x="36" y="263.0" width="888" height="43.0" rx="5" fill="#FFFFFF"/>
+  <text x="221" y="283.5" text-anchor="end" class="t-axis">WhatsApp &amp; CRM</text>
+  <text x="221" y="297.5" text-anchor="end" class="t-tick">Prose (Aggressive)</text>
+  <rect x="235" y="269.0" width="75.5" height="14" rx="3.5" fill="#0284C7"/>
+  <text x="318.5" y="280.0" class="t-val" fill="#0284C7">-11.80%</text>
+  <rect x="235" y="286.0" width="68.4" height="14" rx="3.5" fill="#0D9488"/>
+  <text x="311.4" y="297.0" class="t-val" fill="#0D9488">-10.69%</text>
+  <rect x="36" y="310.0" width="888" height="43.0" rx="5" fill="#F8FAFC"/>
+  <text x="221" y="330.5" text-anchor="end" class="t-axis">Healthcare Claims</text>
+  <text x="221" y="344.5" text-anchor="end" class="t-tick">Prose (Aggressive)</text>
+  <rect x="235" y="316.0" width="81.3" height="14" rx="3.5" fill="#0284C7"/>
+  <text x="324.3" y="327.0" class="t-val" fill="#0284C7">-12.70%</text>
+  <rect x="235" y="333.0" width="68.4" height="14" rx="3.5" fill="#0D9488"/>
+  <text x="311.4" y="344.0" class="t-val" fill="#0D9488">-10.68%</text>
+  <rect x="36" y="357.0" width="888" height="43.0" rx="5" fill="#FFFFFF"/>
+  <text x="221" y="377.5" text-anchor="end" class="t-axis">ERP &amp; Agent JSON</text>
+  <text x="221" y="391.5" text-anchor="end" class="t-tick">Prose (Aggressive)</text>
+  <rect x="235" y="363.0" width="69.4" height="14" rx="3.5" fill="#0284C7"/>
+  <text x="312.4" y="374.0" class="t-val" fill="#0284C7">-10.85%</text>
+  <rect x="235" y="380.0" width="69.6" height="14" rx="3.5" fill="#0D9488"/>
+  <text x="312.6" y="391.0" class="t-val" fill="#0D9488">-10.88%</text>
+  <rect x="36" y="404.0" width="888" height="43.0" rx="5" fill="#EFF6FF"/>
+  <text x="221" y="424.5" text-anchor="end" class="t-axis">ReAct JSON (vs UTF-8)</text>
+  <text x="221" y="438.5" text-anchor="end" class="t-tick">ASCII Keys + Compact</text>
+  <rect x="235" y="410.0" width="351.9" height="14" rx="3.5" fill="#0B1F3A"/>
+  <text x="594.9" y="421.0" class="t-val" fill="#0B1F3A">-54.99%</text>
+  <rect x="235" y="427.0" width="292.7" height="14" rx="3.5" fill="#D97706"/>
+  <text x="535.7" y="438.0" class="t-val" fill="#D97706">-45.74%</text>
+  <rect x="36" y="451.0" width="888" height="43.0" rx="5" fill="#EFF6FF"/>
+  <text x="221" y="471.5" text-anchor="end" class="t-axis">ReAct JSON (vs \u06xx)</text>
+  <text x="221" y="485.5" text-anchor="end" class="t-tick">Fixes default json.dumps</text>
+  <rect x="235" y="457.0" width="521.9" height="14" rx="3.5" fill="#0B1F3A"/>
+  <text x="764.9" y="468.0" class="t-val" fill="#0B1F3A">-81.55%</text>
+  <rect x="235" y="474.0" width="550.1" height="14" rx="3.5" fill="#D97706"/>
+  <text x="793.1" y="485.0" class="t-val" fill="#D97706">-85.96%</text>
+  <line x1="36" y1="542" x2="924" y2="542" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="564" class="t-foot">Zero runtime dependencies (Python stdlib only). Monotonic reduction verified on 60/60 docs + 10/10 ERP/ReAct JSON payloads.</text>
+  <text x="924" y="564" text-anchor="end" class="t-foot">Learn AI Academy · Eng. Ibrahim Elghazaly · tantajobs.com</text>
+</svg>
+</div>
+        <div class="svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="GCC &amp; Egypt Enterprise LLM Monthly Cost Savings (100K Workflows/Mo)">
+  <defs>
+    <style>
+      .t-title { font: 700 21px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #0B1F3A; }
+      .t-sub { font: 500 13px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #475569; }
+      .t-axis { font: 600 12px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #334155; }
+      .t-tick { font: 500 11.5px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; fill: #64748B; }
+      .t-val { font: 700 12px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+      .t-leg { font: 600 12.5px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #1E293B; }
+      .t-foot { font: 500 11px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #64748B; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0B1F3A"/>
+  <text x="36" y="42" class="t-title">GCC &amp; Egypt Enterprise LLM Monthly Cost Savings (100K Workflows/Mo)</text>
+  <text x="36" y="64" class="t-sub">Multi-turn RAG + ReAct Agent monthly spend: Raw Arabic vs. Optimized Arabic (Text + Compact ASCII-Key JSON)</text>
+  <rect x="36" y="81" width="14" height="14" rx="3" fill="#DC2626"/>
+  <text x="58" y="93" class="t-leg">Raw Arabic Monthly Spend (USD)</text>
+  <rect x="315" y="81" width="14" height="14" rx="3" fill="#0B1F3A"/>
+  <text x="337" y="93" class="t-leg">Optimized Arabic Spend (USD)</text>
+  <rect x="585" y="81" width="14" height="14" rx="3" fill="#0D9488"/>
+  <text x="607" y="93" class="t-leg">English Baseline Spend (USD)</text>
+  <line x1="225.0" y1="118" x2="225.0" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="225.0" y="369" text-anchor="middle" class="t-tick">$0</text>
+  <line x1="358.8" y1="118" x2="358.8" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="358.8" y="369" text-anchor="middle" class="t-tick">$3,225</text>
+  <line x1="492.5" y1="118" x2="492.5" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="492.5" y="369" text-anchor="middle" class="t-tick">$6,451</text>
+  <line x1="626.2" y1="118" x2="626.2" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="626.2" y="369" text-anchor="middle" class="t-tick">$9,676</text>
+  <line x1="760.0" y1="118" x2="760.0" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="760.0" y="369" text-anchor="middle" class="t-tick">$12,901</text>
+  <rect x="36" y="120.0" width="888" height="54.5" rx="6" fill="#F8FAFC"/>
+  <text x="211" y="145.2" text-anchor="end" class="t-axis">GPT-4-Turbo (cl100k)</text>
+  <text x="211" y="160.2" text-anchor="end" class="t-tick">$10.00 / $30.00 per 1M</text>
+  <rect x="225" y="127.2" width="477.7" height="12" rx="3" fill="#DC2626"/>
+  <rect x="225" y="141.2" width="388.1" height="12" rx="3" fill="#0B1F3A"/>
+  <rect x="225" y="155.2" width="140.4" height="12" rx="3" fill="#0D9488"/>
+  <rect x="774" y="127.2" width="144" height="40" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="846" y="144.2" text-anchor="middle" class="t-val" fill="#047857">Save $2,161/mo</text>
+  <text x="846" y="160.2" text-anchor="middle" class="t-tick" fill="#065F46">-18.8% vs Raw AR</text>
+  <text x="211" y="203.8" text-anchor="end" class="t-axis">Claude-Tier (cl100k)</text>
+  <text x="211" y="218.8" text-anchor="end" class="t-tick">$3.00 / $15.00 per 1M</text>
+  <rect x="225" y="185.8" width="179.1" height="12" rx="3" fill="#DC2626"/>
+  <rect x="225" y="199.8" width="147.3" height="12" rx="3" fill="#0B1F3A"/>
+  <rect x="225" y="213.8" width="52.6" height="12" rx="3" fill="#0D9488"/>
+  <rect x="774" y="185.8" width="144" height="40" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="846" y="202.8" text-anchor="middle" class="t-val" fill="#047857">Save $765/mo</text>
+  <text x="846" y="218.8" text-anchor="middle" class="t-tick" fill="#065F46">-17.7% vs Raw AR</text>
+  <rect x="36" y="237.0" width="888" height="54.5" rx="6" fill="#F8FAFC"/>
+  <text x="211" y="262.2" text-anchor="end" class="t-axis">GPT-4o / 4.1 (o200k)</text>
+  <text x="211" y="277.2" text-anchor="end" class="t-tick">$2.50 / $10.00 per 1M</text>
+  <rect x="225" y="244.2" width="66.9" height="12" rx="3" fill="#DC2626"/>
+  <rect x="225" y="258.2" width="55.0" height="12" rx="3" fill="#0B1F3A"/>
+  <rect x="225" y="272.2" width="39.0" height="12" rx="3" fill="#0D9488"/>
+  <rect x="774" y="244.2" width="144" height="40" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="846" y="261.2" text-anchor="middle" class="t-val" fill="#047857">Save $286/mo</text>
+  <text x="846" y="277.2" text-anchor="middle" class="t-tick" fill="#065F46">-17.8% vs Raw AR</text>
+  <text x="211" y="320.8" text-anchor="end" class="t-axis">GPT-4o-mini (o200k)</text>
+  <text x="211" y="335.8" text-anchor="end" class="t-tick">$0.15 / $0.60 per 1M</text>
+  <rect x="225" y="302.8" width="4.0" height="12" rx="3" fill="#DC2626"/>
+  <rect x="225" y="316.8" width="4.0" height="12" rx="3" fill="#0B1F3A"/>
+  <rect x="225" y="330.8" width="4.0" height="12" rx="3" fill="#0D9488"/>
+  <rect x="774" y="302.8" width="144" height="40" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="846" y="319.8" text-anchor="middle" class="t-val" fill="#047857">Save $17/mo</text>
+  <text x="846" y="335.8" text-anchor="middle" class="t-tick" fill="#065F46">-17.8% vs Raw AR</text>
+  <text x="36" y="396" class="t-leg">Monthly Savings by Regional Currency at 100K Workflows/Mo (Top: GPT-4-Turbo cl100k · Bottom: GPT-4o o200k)</text>
+  <rect x="36.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="48.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">USD · US Dollar</text>
+  <text x="48.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">$2,161</text>
+  <text x="48.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="48.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: $286/mo</text>
+  <rect x="216.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="228.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">SAR · Saudi Riyal</text>
+  <text x="228.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">SAR 8,105</text>
+  <text x="228.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="228.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: SAR 1,074/mo</text>
+  <rect x="396.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="408.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">AED · UAE Dirham</text>
+  <text x="408.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">AED 7,938</text>
+  <text x="408.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="408.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: AED 1,052/mo</text>
+  <rect x="576.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="588.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">QAR · Qatari Riyal</text>
+  <text x="588.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">QAR 7,867</text>
+  <text x="588.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="588.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: QAR 1,043/mo</text>
+  <rect x="756.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="768.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">EGP · Egyptian Pound</text>
+  <text x="768.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">EGP 106,987</text>
+  <text x="768.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="768.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: EGP 14,182/mo</text>
+  <line x1="36" y1="522" x2="924" y2="522" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="544" class="t-foot">Workflow profile: 20 RAG chunks + 4 ReAct JSON payloads input, 5 chunks output per workflow. Public LLM API rates.</text>
+  <text x="924" y="544" text-anchor="end" class="t-foot">Learn AI Academy · Eng. Ibrahim Elghazaly · tantajobs.com</text>
+</svg>
+</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE PASTE-YOUR-TEXT ARABIC TOKEN OPTIMIZER -->
+    <section id="tab-opt" class="tab-panel">
+      <div class="card">
+        <h2 data-en="Live Arabic Token Optimizer (100% Client-Side JS Mirror of Python Library)" data-ar="محسّن التوكنز العربي المباشر (مطابق لمكتبة Python)">Live Arabic Token Optimizer (100% Client-Side JS Mirror of Python Library)</h2>
+        <p class="muted" data-en="Paste any Arabic Tadawul filing, Word legal clause, WhatsApp support ticket, NPHIES claim, or Arabic-key JSON payload. All processing happens locally in your browser — zero data leaves your device." data-ar="الصق أي إفصاح مالي أو عقد قانوني أو تذكرة واتساب أو مطالبة طبية أو كائن JSON بمفاتيح عربية. تتم المعالجة بالكامل داخل متصفحك بدون إرسال بياناتك لأي خادم.">Paste any Arabic Tadawul filing, Word legal clause, WhatsApp support ticket, NPHIES claim, or Arabic-key JSON payload. All processing happens locally in your browser — zero data leaves your device.</p>
+
+        <div class="controls-row" id="samplePresetsRow">
+          <span class="muted" style="font-weight:700;" data-en="Load sample:" data-ar="نماذج جاهزة:">Load sample:</span>
+          <button type="button" class="chip" data-preset="contract" data-en="Commercial Contract" data-ar="عقد تجاري">Commercial Contract</button>
+          <button type="button" class="chip" data-preset="finance" data-en="Tadawul Earnings" data-ar="إفصاح تداول">Tadawul Earnings</button>
+          <button type="button" class="chip" data-preset="whatsapp" data-en="Riyadh WhatsApp Ticket" data-ar="تذكرة واتساب الرياض">Riyadh WhatsApp Ticket</button>
+          <button type="button" class="chip" data-preset="health" data-en="NPHIES MRI Claim" data-ar="مطالبة نفيس الطبية">NPHIES MRI Claim</button>
+          <button type="button" class="chip" data-preset="json" data-en="SAP/ZATCA JSON Payload" data-ar="بيانات JSON لزاتكا/SAP">SAP/ZATCA JSON Payload</button>
+        </div>
+
+        <div class="controls-row">
+          <select id="optMode">
+            <option value="safe">Mode: Safe (Lossless — Legal, Financial, Clinical)</option>
+            <option value="aggressive">Mode: Aggressive (RAG Indexing &amp; WhatsApp CRM)</option>
+            <option value="json">Mode: ReAct JSON Compact (Arabic Keys -&gt; ASCII + UTF-8)</option>
+          </select>
+          <label class="pill-btn" style="cursor:pointer;">
+            <input type="checkbox" id="optAlefToggle" />
+            <span data-en="Normalize Alef (cl100k only; off for o200k)" data-ar="توحيد الألف (لـ cl100k فقط)">Normalize Alef (cl100k only; off for o200k)</span>
+          </label>
+          <button id="copyOptBtn" type="button" class="pill-btn primary" data-en="Copy Cleaned Output" data-ar="نسخ النص المُحسَّن">Copy Cleaned Output</button>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:14px;">
+          <div class="kpi-card">
+            <div class="kpi-label" data-en="UTF-8 Bytes Saved" data-ar="توفير بايتات UTF-8">UTF-8 Bytes Saved</div>
+            <div class="kpi-val mono c-teal" id="optBytesSaved">0%</div>
+            <div class="kpi-sub mono" id="optBytesDetail">0 B -&gt; 0 B</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-en="Est. cl100k_base Tokens Saved" data-ar="توفير توكنز cl100k التقديري">Est. cl100k_base Tokens Saved</div>
+            <div class="kpi-val mono c-cyan" id="optClSaved">0%</div>
+            <div class="kpi-sub mono" id="optClDetail">0 -&gt; 0 tokens</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-en="Est. o200k_base Tokens Saved" data-ar="توفير توكنز o200k التقديري">Est. o200k_base Tokens Saved</div>
+            <div class="kpi-val mono c-emerald" id="optO2Saved">0%</div>
+            <div class="kpi-sub mono" id="optO2Detail">0 -&gt; 0 tokens</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-en="Artifacts Cleaned" data-ar="العناصر التي تم تنظيفها">Artifacts Cleaned</div>
+            <div class="kpi-val mono c-amber" id="optArtifacts">0</div>
+            <div class="kpi-sub" id="optArtifactsDetail">Digits / Tatweel / BiDi / Tashkeel</div>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div>
+            <h3 data-en="Raw Arabic Input (or Arabic-Key JSON)" data-ar="الإدخال العربي الخام (أو JSON عربي)">Raw Arabic Input (or Arabic-Key JSON)</h3>
+            <textarea id="optInput" dir="rtl" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <h3 data-en="Optimized LLM-Ready Output" data-ar="المُخرج المُحسَّن والجاهز للنماذج">Optimized LLM-Ready Output</h3>
+            <textarea id="optOutput" dir="rtl" readonly spellcheck="false" style="border-color:rgba(20,184,166,0.5);"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GCC & EGYPT MONTHLY LLM COST CALCULATOR -->
+    <section id="tab-calc" class="tab-panel">
+      <div class="card">
+        <h2 data-en="GCC &amp; Egypt Multi-Turn Enterprise RAG/Agent Cost Calculator" data-ar="حاسبة تكلفة وكلاء RAG للشركات في الخليج ومصر">GCC &amp; Egypt Multi-Turn Enterprise RAG/Agent Cost Calculator</h2>
+        <p class="muted" data-en="Powered directly by exact OpenAI tiktoken averages from our 60-document corpus + 10 ERP/ReAct JSON payloads (20 RAG chunks + 4 JSON tool calls input, 5 chunks output per workflow)." data-ar="تعتمد مباشرةً على متوسطات tiktoken الفعلية لـ ٦٠ وثيقة و١٠ حزم JSON لوكلاء المؤسسات (٢٠ مقطع RAG و٤ استدعاءات JSON للإدخال و٥ مقاطع للمخرجات لكل معاملة).">Powered directly by exact OpenAI tiktoken averages from our 60-document corpus + 10 ERP/ReAct JSON payloads (20 RAG chunks + 4 JSON tool calls input, 5 chunks output per workflow).</p>
+
+        <div class="split-2" style="margin-top:14px;">
+          <div>
+            <label class="kpi-label" style="display:block; margin-bottom:6px;" data-en="Monthly Enterprise Workflows (Docs / Tickets / Agent Sessions)" data-ar="عدد المعاملات / التذاكر شهرياً">Monthly Enterprise Workflows (Docs / Tickets / Agent Sessions)</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <input id="volSlider" type="range" min="1000" max="500000" step="1000" value="100000" style="flex:1;" />
+              <span id="volLabel" class="mono" style="font-weight:800; font-size:17px; color:#38bdf8; min-width:92px; text-align:right;">100,000</span>
+            </div>
+            <div class="controls-row" style="margin-top:8px;">
+              <button type="button" class="chip vol-preset" data-vol="10000">10K/mo</button>
+              <button type="button" class="chip vol-preset" data-vol="50000">50K/mo</button>
+              <button type="button" class="chip vol-preset active" data-vol="100000">100K/mo</button>
+              <button type="button" class="chip vol-preset" data-vol="250000">250K/mo</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="kpi-label" style="display:block; margin-bottom:6px;" data-en="Model API Pricing Tier &amp; Currency" data-ar="فئة التسعير والعملة المحلية">Model API Pricing Tier &amp; Currency</label>
+            <select id="tierSelect" style="width:100%; margin-bottom:10px;">
+              <option value="gpt_4_turbo">GPT-4-Turbo / Legacy 100K Tier (cl100k_base · $10 / $30 per 1M)</option>
+              <option value="claude_sonnet_tier">Frontier Reasoning / Claude-Tier Proxy (cl100k_base · $3 / $15 per 1M)</option>
+              <option value="gpt_4o" selected>GPT-4o / GPT-4.1 Tier (o200k_base · $2.50 / $10 per 1M)</option>
+              <option value="gpt_4o_mini">GPT-4o-mini High-Volume Tier (o200k_base · $0.15 / $0.60 per 1M)</option>
+            </select>
+            <div class="ccy-tabs" id="ccyTabs">
+              <button type="button" class="ccy-btn active" data-ccy="USD">USD</button>
+              <button type="button" class="ccy-btn" data-ccy="SAR">SAR (3.75)</button>
+              <button type="button" class="ccy-btn" data-ccy="AED">AED (3.6725)</button>
+              <button type="button" class="ccy-btn" data-ccy="QAR">QAR (3.64)</button>
+              <button type="button" class="ccy-btn" data-ccy="EGP">EGP (49.5)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row" style="margin-top:12px;">
+          <label class="pill-btn" style="cursor:pointer;">
+            <input type="checkbox" id="escapedJsonToggle" />
+            <span data-en="Include fix for Python default json.dumps() ensure_ascii=True bug (8.46x JSON blow-up)" data-ar="احتساب إصلاح خطأ json.dumps الافتراضي في Python (تضخم 8.46x)">Include fix for Python default json.dumps() ensure_ascii=True bug (8.46x JSON blow-up)</span>
+          </label>
+        </div>
+
+        <div class="kpi-grid" style="margin-top:14px;">
+          <div class="kpi-card">
+            <div class="kpi-label" data-en="Arabic Raw Monthly Spend" data-ar="التكلفة الشهرية العربية الخام">Arabic Raw Monthly Spend</div>
+            <div class="kpi-val mono c-rose" id="calcRawMo">—</div>
+            <div class="kpi-sub" id="calcEnCompare">vs English baseline</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-en="Annual Arabic Token Tax Waste" data-ar="الهدر السنوي بسبب ضريبة التوكنز">Annual Arabic Token Tax Waste</div>
+            <div class="kpi-val mono c-amber" id="calcWasteYr">—</div>
+            <div class="kpi-sub" data-en="Extra spend vs English parity" data-ar="إنفاق إضافي مقارنة بالإنجليزية">Extra spend vs English parity</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-en="Monthly Optimizer Savings" data-ar="التوفير الشهري مع المحسّن">Monthly Optimizer Savings</div>
+            <div class="kpi-val mono c-teal" id="calcSaveMo">—</div>
+            <div class="kpi-sub mono" id="calcSavePct">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-en="Annual Optimizer Savings" data-ar="التوفير السنوي مع المحسّن">Annual Optimizer Savings</div>
+            <div class="kpi-val mono c-emerald" id="calcSaveYr">—</div>
+            <div class="kpi-sub" id="calcOptMo">Optimized monthly spend</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:2px;">
+            <span data-en="Raw Arabic Monthly Spend" data-ar="الإنفاق العربي الخام">Raw Arabic Monthly Spend</span>
+            <span id="barRawLbl" class="mono"></span>
+          </div>
+          <div class="bar-track"><div id="barRaw" class="bar-fill" style="background:#f43f5e; width:100%;"></div></div>
+
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin:10px 0 2px;">
+            <span data-en="Optimized Arabic Monthly Spend (Text + Compact ASCII-Key JSON)" data-ar="الإنفاق العربي المُحسَّن (نصوص + JSON مضغوط)">Optimized Arabic Monthly Spend (Text + Compact ASCII-Key JSON)</span>
+            <span id="barOptLbl" class="mono"></span>
+          </div>
+          <div class="bar-track"><div id="barOpt" class="bar-fill" style="background:#0ea5e9; width:82%;"></div></div>
+
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin:10px 0 2px;">
+            <span data-en="English Semantic Baseline Spend" data-ar="الإنفاق المرجعي الإنجليزي">English Semantic Baseline Spend</span>
+            <span id="barEnLbl" class="mono"></span>
+          </div>
+          <div class="bar-track"><div id="barEn" class="bar-fill" style="background:#14b8a6; width:55%;"></div></div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:18px;">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Currency" data-ar="العملة">Currency</th>
+                <th data-en="FX Rate" data-ar="سعر الصرف">FX Rate</th>
+                <th data-en="Monthly Arabic Spend" data-ar="الإنفاق الشهري الخام">Monthly Arabic Spend</th>
+                <th data-en="Monthly Savings" data-ar="التوفير الشهري">Monthly Savings</th>
+                <th data-en="Annual Savings" data-ar="التوفير السنوي">Annual Savings</th>
+              </tr>
+            </thead>
+            <tbody id="calcAllCcyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="split-2">
+        <div>
+          <strong style="color:#f8fafc;">Eng. Ibrahim Elghazaly</strong><br/>
+          <span>AI Solutions Lead @ ELARABY Group | Founder @ Learn AI Academy</span><br/>
+          <a href="https://tantajobs.com" target="_blank" rel="noopener">https://tantajobs.com</a> · Direct WhatsApp: <span class="mono">+20 109 803 0332</span><br/>
+          <a href="https://github.com/madonamero8-ship-it/learnai-arabic-llm-token-tax-bench" target="_blank" rel="noopener">GitHub Repository (MIT)</a> ·
+          <a href="https://github.com/madonamero8-ship-it/learnai-arabic-llm-token-tax-bench/discussions" target="_blank" rel="noopener">Benchmark Qwen3/Llama-3/Gemini Discussions</a>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:#f8fafc;">BibTeX Citation (<span class="mono">elghazaly2026arabictokentax</span>)</strong>
+            <button id="copyBibBtn" type="button" class="chip">Copy BibTeX</button>
+          </div>
+          <pre id="bibtexBlock" class="code-box mono" style="margin:0; font-size:11.5px; padding:10px;">@software{elghazaly2026arabictokentax,
+  author  = {Elghazaly, Ibrahim},
+  title   = {Arabic LLM Token Tax & Enterprise Cost Benchmark 2026},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/madonamero8-ship-it/learnai-arabic-llm-token-tax-bench},
+  license = {MIT}
+}</pre>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    const BENCH = {"metadata": {"benchmark_name": "Arabic LLM Token Tax & Enterprise Cost Benchmark 2026", "repo": "https://github.com/madonamero8-ship-it/learnai-arabic-llm-token-tax-bench", "live_calculator": "https://arabic-token-tax-bench.madonamero8.workers.dev", "version": "1.0.0", "generated_utc": "2026-12-13T13:41:35Z", "tiktoken_version": "0.14.0", "encodings_measured": ["cl100k_base", "o200k_base"], "corpus_pairs": 60, "verticals": 6, "json_payload_pairs": 10, "fx_rates": {"USD": 1.0, "SAR": 3.75, "AED": 3.6725, "QAR": 3.64, "EGP": 49.5}, "workflow_profile": {"input_chunks_per_workflow": 20, "json_tool_payloads_per_workflow": 4, "output_chunks_per_workflow": 5, "context_window_tokens": 128000}, "author": {"name": "Eng. Ibrahim Elghazaly", "title": "AI Solutions Lead @ ELARABY Group | Founder @ Learn AI Academy", "website": "https://tantajobs.com", "whatsapp": "+20 109 803 0332"}}, "overall": {"document_count": 60, "totals": {"english": {"chars": 23285, "utf8_bytes": 23325, "words": 3331, "cl100k_tokens": 5079, "o200k_tokens": 5006, "cl100k_tokens_per_word": 1.5248, "o200k_tokens_per_word": 1.5029}, "arabic_raw": {"chars": 22613, "utf8_bytes": 40921, "words": 3550, "cl100k_tokens": 17248, "o200k_tokens": 8297, "cl100k_tokens_per_word": 4.8586, "o200k_tokens_per_word": 2.3372}, "arabic_opt_safe": {"utf8_bytes": 38252, "cl100k_tokens": 14948, "o200k_tokens": 7219}, "arabic_opt_aggressive": {"utf8_bytes": 38051, "cl100k_tokens": 14917, "o200k_tokens": 7209}, "arabic_opt_aggressive_with_alef_norm": {"cl100k_tokens": 14806, "o200k_tokens": 7279}}, "averages_per_doc": {"en_cl100k_tokens": 84.65, "en_o200k_tokens": 83.43, "ar_raw_cl100k_tokens": 287.47, "ar_raw_o200k_tokens": 138.28, "ar_safe_cl100k_tokens": 249.13, "ar_safe_o200k_tokens": 120.32, "ar_aggressive_cl100k_tokens": 248.62, "ar_aggressive_o200k_tokens": 120.15}, "ratios": {"utf8_byte_ratio_raw": 1.7544, "cl100k_tax_multiplier_raw": 3.3959, "o200k_tax_multiplier_raw": 1.6574, "cl100k_tax_multiplier_safe": 2.9431, "o200k_tax_multiplier_safe": 1.4421, "cl100k_tax_multiplier_aggressive": 2.937, "o200k_tax_multiplier_aggressive": 1.4401, "cl100k_doc_median_multiplier": 3.4078, "o200k_doc_median_multiplier": 1.6269, "cl100k_doc_max_multiplier": 4.8438, "o200k_doc_max_multiplier": 2.3387}, "optimizer_savings_pct": {"safe_utf8_bytes_saved_pct": 6.52, "safe_cl100k_saved_pct": 13.33, "safe_o200k_saved_pct": 12.99, "aggressive_utf8_bytes_saved_pct": 7.01, "aggressive_cl100k_saved_pct": 13.51, "aggressive_o200k_saved_pct": 13.11, "aggressive_alef_norm_cl100k_saved_pct": 14.16, "aggressive_alef_norm_o200k_saved_pct": 12.27}, "context_window_128k_docs_fit": {"english_cl100k": 1512, "arabic_raw_cl100k": 445, "arabic_safe_cl100k": 513, "english_o200k": 1534, "arabic_raw_o200k": 925, "arabic_safe_o200k": 1063}}, "by_vertical": {"financial_disclosures": {"document_count": 10, "totals": {"english": {"chars": 4199, "utf8_bytes": 4199, "words": 625, "cl100k_tokens": 991, "o200k_tokens": 982, "cl100k_tokens_per_word": 1.5856, "o200k_tokens_per_word": 1.5712}, "arabic_raw": {"chars": 4225, "utf8_bytes": 7718, "words": 682, "cl100k_tokens": 3353, "o200k_tokens": 1518, "cl100k_tokens_per_word": 4.9164, "o200k_tokens_per_word": 2.2258}, "arabic_opt_safe": {"utf8_bytes": 7304, "cl100k_tokens": 2877, "o200k_tokens": 1386}, "arabic_opt_aggressive": {"utf8_bytes": 7284, "cl100k_tokens": 2874, "o200k_tokens": 1383}, "arabic_opt_aggressive_with_alef_norm": {"cl100k_tokens": 2855, "o200k_tokens": 1399}}, "averages_per_doc": {"en_cl100k_tokens": 99.1, "en_o200k_tokens": 98.2, "ar_raw_cl100k_tokens": 335.3, "ar_raw_o200k_tokens": 151.8, "ar_safe_cl100k_tokens": 287.7, "ar_safe_o200k_tokens": 138.6, "ar_aggressive_cl100k_tokens": 287.4, "ar_aggressive_o200k_tokens": 138.3}, "ratios": {"utf8_byte_ratio_raw": 1.8381, "cl100k_tax_multiplier_raw": 3.3835, "o200k_tax_multiplier_raw": 1.5458, "cl100k_tax_multiplier_safe": 2.9031, "o200k_tax_multiplier_safe": 1.4114, "cl100k_tax_multiplier_aggressive": 2.9001, "o200k_tax_multiplier_aggressive": 1.4084, "cl100k_doc_median_multiplier": 3.3854, "o200k_doc_median_multiplier": 1.5273, "cl100k_doc_max_multiplier": 3.619, "o200k_doc_max_multiplier": 1.7843}, "optimizer_savings_pct": {"safe_utf8_bytes_saved_pct": 5.36, "safe_cl100k_saved_pct": 14.2, "safe_o200k_saved_pct": 8.7, "aggressive_utf8_bytes_saved_pct": 5.62, "aggressive_cl100k_saved_pct": 14.29, "aggressive_o200k_saved_pct": 8.89, "aggressive_alef_norm_cl100k_saved_pct": 14.85, "aggressive_alef_norm_o200k_saved_pct": 7.84}, "context_window_128k_docs_fit": {"english_cl100k": 1291, "arabic_raw_cl100k": 381, "arabic_safe_cl100k": 444, "english_o200k": 1303, "arabic_raw_o200k": 843, "arabic_safe_o200k": 923}, "vertical": "financial_disclosures", "label_en": "Financial Disclosures (Tadawul / DFM / EGX30)", "label_ar": "الإفصاحات المالية (تداول / سوق دبي / البورصة المصرية)", "short_en": "Financial Filings"}, "regulatory_compliance": {"document_count": 10, "totals": {"english": {"chars": 4019, "utf8_bytes": 4027, "words": 535, "cl100k_tokens": 713, "o200k_tokens": 706, "cl100k_tokens_per_word": 1.3327, "o200k_tokens_per_word": 1.3196}, "arabic_raw": {"chars": 3708, "utf8_bytes": 6835, "words": 556, "cl100k_tokens": 2672, "o200k_tokens": 1243, "cl100k_tokens_per_word": 4.8058, "o200k_tokens_per_word": 2.2356}, "arabic_opt_safe": {"utf8_bytes": 6506, "cl100k_tokens": 2456, "o200k_tokens": 1095}, "arabic_opt_aggressive": {"utf8_bytes": 6456, "cl100k_tokens": 2454, "o200k_tokens": 1095}, "arabic_opt_aggressive_with_alef_norm": {"cl100k_tokens": 2426, "o200k_tokens": 1104}}, "averages_per_doc": {"en_cl100k_tokens": 71.3, "en_o200k_tokens": 70.6, "ar_raw_cl100k_tokens": 267.2, "ar_raw_o200k_tokens": 124.3, "ar_safe_cl100k_tokens": 245.6, "ar_safe_o200k_tokens": 109.5, "ar_aggressive_cl100k_tokens": 245.4, "ar_aggressive_o200k_tokens": 109.5}, "ratios": {"utf8_byte_ratio_raw": 1.6973, "cl100k_tax_multiplier_raw": 3.7475, "o200k_tax_multiplier_raw": 1.7606, "cl100k_tax_multiplier_safe": 3.4446, "o200k_tax_multiplier_safe": 1.551, "cl100k_tax_multiplier_aggressive": 3.4418, "o200k_tax_multiplier_aggressive": 1.551, "cl100k_doc_median_multiplier": 3.7337, "o200k_doc_median_multiplier": 1.7398, "cl100k_doc_max_multiplier": 4.2687, "o200k_doc_max_multiplier": 2.0435}, "optimizer_savings_pct": {"safe_utf8_bytes_saved_pct": 4.81, "safe_cl100k_saved_pct": 8.08, "safe_o200k_saved_pct": 11.91, "aggressive_utf8_bytes_saved_pct": 5.54, "aggressive_cl100k_saved_pct": 8.16, "aggressive_o200k_saved_pct": 11.91, "aggressive_alef_norm_cl100k_saved_pct": 9.21, "aggressive_alef_norm_o200k_saved_pct": 11.18}, "context_window_128k_docs_fit": {"english_cl100k": 1795, "arabic_raw_cl100k": 479, "arabic_safe_cl100k": 521, "english_o200k": 1813, "arabic_raw_o200k": 1029, "arabic_safe_o200k": 1168}, "vertical": "regulatory_compliance", "label_en": "Regulatory Compliance (SDAIA PDPL / DIFC / QDPPL)", "label_ar": "الامتثال التنظيمي (حماية البيانات / سدايا / DIFC)", "short_en": "Regulatory & PDPL"}, "commercial_contracts": {"document_count": 10, "totals": {"english": {"chars": 3965, "utf8_bytes": 3985, "words": 570, "cl100k_tokens": 751, "o200k_tokens": 747, "cl100k_tokens_per_word": 1.3175, "o200k_tokens_per_word": 1.3105}, "arabic_raw": {"chars": 3878, "utf8_bytes": 7104, "words": 577, "cl100k_tokens": 3082, "o200k_tokens": 1468, "cl100k_tokens_per_word": 5.3414, "o200k_tokens_per_word": 2.5442}, "arabic_opt_safe": {"utf8_bytes": 6315, "cl100k_tokens": 2416, "o200k_tokens": 1102}, "arabic_opt_aggressive": {"utf8_bytes": 6274, "cl100k_tokens": 2413, "o200k_tokens": 1100}, "arabic_opt_aggressive_with_alef_norm": {"cl100k_tokens": 2394, "o200k_tokens": 1114}}, "averages_per_doc": {"en_cl100k_tokens": 75.1, "en_o200k_tokens": 74.7, "ar_raw_cl100k_tokens": 308.2, "ar_raw_o200k_tokens": 146.8, "ar_safe_cl100k_tokens": 241.6, "ar_safe_o200k_tokens": 110.2, "ar_aggressive_cl100k_tokens": 241.3, "ar_aggressive_o200k_tokens": 110.0}, "ratios": {"utf8_byte_ratio_raw": 1.7827, "cl100k_tax_multiplier_raw": 4.1039, "o200k_tax_multiplier_raw": 1.9652, "cl100k_tax_multiplier_safe": 3.217, "o200k_tax_multiplier_safe": 1.4752, "cl100k_tax_multiplier_aggressive": 3.213, "o200k_tax_multiplier_aggressive": 1.4726, "cl100k_doc_median_multiplier": 4.0006, "o200k_doc_median_multiplier": 1.8946, "cl100k_doc_max_multiplier": 4.8438, "o200k_doc_max_multiplier": 2.3387}, "optimizer_savings_pct": {"safe_utf8_bytes_saved_pct": 11.11, "safe_cl100k_saved_pct": 21.61, "safe_o200k_saved_pct": 24.93, "aggressive_utf8_bytes_saved_pct": 11.68, "aggressive_cl100k_saved_pct": 21.71, "aggressive_o200k_saved_pct": 25.07, "aggressive_alef_norm_cl100k_saved_pct": 22.32, "aggressive_alef_norm_o200k_saved_pct": 24.11}, "context_window_128k_docs_fit": {"english_cl100k": 1704, "arabic_raw_cl100k": 415, "arabic_safe_cl100k": 529, "english_o200k": 1713, "arabic_raw_o200k": 871, "arabic_safe_o200k": 1161}, "vertical": "commercial_contracts", "label_en": "Commercial Contracts (MSA / SLA / NDA / Procurement)", "label_ar": "العقود التجارية (MSA / SLA / عدم الإفصاح / المشتريات)", "short_en": "Commercial Contracts"}, "customer_support_whatsapp": {"document_count": 10, "totals": {"english": {"chars": 3638, "utf8_bytes": 3640, "words": 563, "cl100k_tokens": 823, "o200k_tokens": 806, "cl100k_tokens_per_word": 1.4618, "o200k_tokens_per_word": 1.4316}, "arabic_raw": {"chars": 3537, "utf8_bytes": 6305, "words": 572, "cl100k_tokens": 2661, "o200k_tokens": 1300, "cl100k_tokens_per_word": 4.6521, "o200k_tokens_per_word": 2.2727}, "arabic_opt_safe": {"utf8_bytes": 5955, "cl100k_tokens": 2362, "o200k_tokens": 1165}, "arabic_opt_aggressive": {"utf8_bytes": 5909, "cl100k_tokens": 2347, "o200k_tokens": 1161}, "arabic_opt_aggressive_with_alef_norm": {"cl100k_tokens": 2333, "o200k_tokens": 1172}}, "averages_per_doc": {"en_cl100k_tokens": 82.3, "en_o200k_tokens": 80.6, "ar_raw_cl100k_tokens": 266.1, "ar_raw_o200k_tokens": 130.0, "ar_safe_cl100k_tokens": 236.2, "ar_safe_o200k_tokens": 116.5, "ar_aggressive_cl100k_tokens": 234.7, "ar_aggressive_o200k_tokens": 116.1}, "ratios": {"utf8_byte_ratio_raw": 1.7321, "cl100k_tax_multiplier_raw": 3.2333, "o200k_tax_multiplier_raw": 1.6129, "cl100k_tax_multiplier_safe": 2.87, "o200k_tax_multiplier_safe": 1.4454, "cl100k_tax_multiplier_aggressive": 2.8518, "o200k_tax_multiplier_aggressive": 1.4404, "cl100k_doc_median_multiplier": 3.272, "o200k_doc_median_multiplier": 1.6111, "cl100k_doc_max_multiplier": 3.8429, "o200k_doc_max_multiplier": 1.8986}, "optimizer_savings_pct": {"safe_utf8_bytes_saved_pct": 5.55, "safe_cl100k_saved_pct": 11.24, "safe_o200k_saved_pct": 10.38, "aggressive_utf8_bytes_saved_pct": 6.28, "aggressive_cl100k_saved_pct": 11.8, "aggressive_o200k_saved_pct": 10.69, "aggressive_alef_norm_cl100k_saved_pct": 12.33, "aggressive_alef_norm_o200k_saved_pct": 9.85}, "context_window_128k_docs_fit": {"english_cl100k": 1555, "arabic_raw_cl100k": 481, "arabic_safe_cl100k": 541, "english_o200k": 1588, "arabic_raw_o200k": 984, "arabic_safe_o200k": 1098}, "vertical": "customer_support_whatsapp", "label_en": "Customer Support (Gulf & Egyptian WhatsApp/CRM)", "label_ar": "دعم العملاء (واتساب الأعمال وأنظمة CRM الخليجية والمصرية)", "short_en": "WhatsApp & CRM"}, "healthcare_claims": {"document_count": 10, "totals": {"english": {"chars": 3926, "utf8_bytes": 3926, "words": 523, "cl100k_tokens": 1083, "o200k_tokens": 1054, "cl100k_tokens_per_word": 2.0707, "o200k_tokens_per_word": 2.0153}, "arabic_raw": {"chars": 3959, "utf8_bytes": 6965, "words": 635, "cl100k_tokens": 3056, "o200k_tokens": 1601, "cl100k_tokens_per_word": 4.8126, "o200k_tokens_per_word": 2.5213}, "arabic_opt_safe": {"utf8_bytes": 6512, "cl100k_tokens": 2674, "o200k_tokens": 1431}, "arabic_opt_aggressive": {"utf8_bytes": 6496, "cl100k_tokens": 2668, "o200k_tokens": 1430}, "arabic_opt_aggressive_with_alef_norm": {"cl100k_tokens": 2656, "o200k_tokens": 1443}}, "averages_per_doc": {"en_cl100k_tokens": 108.3, "en_o200k_tokens": 105.4, "ar_raw_cl100k_tokens": 305.6, "ar_raw_o200k_tokens": 160.1, "ar_safe_cl100k_tokens": 267.4, "ar_safe_o200k_tokens": 143.1, "ar_aggressive_cl100k_tokens": 266.8, "ar_aggressive_o200k_tokens": 143.0}, "ratios": {"utf8_byte_ratio_raw": 1.7741, "cl100k_tax_multiplier_raw": 2.8218, "o200k_tax_multiplier_raw": 1.519, "cl100k_tax_multiplier_safe": 2.4691, "o200k_tax_multiplier_safe": 1.3577, "cl100k_tax_multiplier_aggressive": 2.4635, "o200k_tax_multiplier_aggressive": 1.3567, "cl100k_doc_median_multiplier": 2.765, "o200k_doc_median_multiplier": 1.4977, "cl100k_doc_max_multiplier": 3.0808, "o200k_doc_max_multiplier": 1.7083}, "optimizer_savings_pct": {"safe_utf8_bytes_saved_pct": 6.5, "safe_cl100k_saved_pct": 12.5, "safe_o200k_saved_pct": 10.62, "aggressive_utf8_bytes_saved_pct": 6.73, "aggressive_cl100k_saved_pct": 12.7, "aggressive_o200k_saved_pct": 10.68, "aggressive_alef_norm_cl100k_saved_pct": 13.09, "aggressive_alef_norm_o200k_saved_pct": 9.87}, "context_window_128k_docs_fit": {"english_cl100k": 1181, "arabic_raw_cl100k": 418, "arabic_safe_cl100k": 478, "english_o200k": 1214, "arabic_raw_o200k": 799, "arabic_safe_o200k": 894}, "vertical": "healthcare_claims", "label_en": "Healthcare Claims (NPHIES / DHA / Clinical Notes)", "label_ar": "مطالبات الرعاية الصحية (نفيس / هيئة صحة دبي / التقارير السريرية)", "short_en": "Healthcare Claims"}, "erp_rag_chunks": {"document_count": 10, "totals": {"english": {"chars": 3538, "utf8_bytes": 3548, "words": 515, "cl100k_tokens": 718, "o200k_tokens": 711, "cl100k_tokens_per_word": 1.3942, "o200k_tokens_per_word": 1.3806}, "arabic_raw": {"chars": 3306, "utf8_bytes": 5994, "words": 528, "cl100k_tokens": 2424, "o200k_tokens": 1167, "cl100k_tokens_per_word": 4.5909, "o200k_tokens_per_word": 2.2102}, "arabic_opt_safe": {"utf8_bytes": 5660, "cl100k_tokens": 2163, "o200k_tokens": 1040}, "arabic_opt_aggressive": {"utf8_bytes": 5632, "cl100k_tokens": 2161, "o200k_tokens": 1040}, "arabic_opt_aggressive_with_alef_norm": {"cl100k_tokens": 2142, "o200k_tokens": 1047}}, "averages_per_doc": {"en_cl100k_tokens": 71.8, "en_o200k_tokens": 71.1, "ar_raw_cl100k_tokens": 242.4, "ar_raw_o200k_tokens": 116.7, "ar_safe_cl100k_tokens": 216.3, "ar_safe_o200k_tokens": 104.0, "ar_aggressive_cl100k_tokens": 216.1, "ar_aggressive_o200k_tokens": 104.0}, "ratios": {"utf8_byte_ratio_raw": 1.6894, "cl100k_tax_multiplier_raw": 3.376, "o200k_tax_multiplier_raw": 1.6414, "cl100k_tax_multiplier_safe": 3.0125, "o200k_tax_multiplier_safe": 1.4627, "cl100k_tax_multiplier_aggressive": 3.0097, "o200k_tax_multiplier_aggressive": 1.4627, "cl100k_doc_median_multiplier": 3.3064, "o200k_doc_median_multiplier": 1.6452, "cl100k_doc_max_multiplier": 3.8621, "o200k_doc_max_multiplier": 1.8644}, "optimizer_savings_pct": {"safe_utf8_bytes_saved_pct": 5.57, "safe_cl100k_saved_pct": 10.77, "safe_o200k_saved_pct": 10.88, "aggressive_utf8_bytes_saved_pct": 6.04, "aggressive_cl100k_saved_pct": 10.85, "aggressive_o200k_saved_pct": 10.88, "aggressive_alef_norm_cl100k_saved_pct": 11.63, "aggressive_alef_norm_o200k_saved_pct": 10.28}, "context_window_128k_docs_fit": {"english_cl100k": 1782, "arabic_raw_cl100k": 528, "arabic_safe_cl100k": 591, "english_o200k": 1800, "arabic_raw_o200k": 1096, "arabic_safe_o200k": 1230}, "vertical": "erp_rag_chunks", "label_en": "ERP RAG Chunks & ReAct JSON Payloads (SAP / ZATCA)", "label_ar": "مقاطع أنظمة ERP وبيانات JSON لوكلاء الذكاء الاصطناعي", "short_en": "ERP & Agent JSON"}}, "json_payload_benchmark": {"payload_count": 10, "totals": {"en_compact": {"cl100k_tokens": 1057, "o200k_tokens": 1051}, "ar_utf8_pretty": {"cl100k_tokens": 3644, "o200k_tokens": 2300}, "ar_default_escaped": {"cl100k_tokens": 8891, "o200k_tokens": 8889}, "ar_opt_safe_compact": {"cl100k_tokens": 1640, "o200k_tokens": 1248}, "ar_opt_aggressive_compact": {"cl100k_tokens": 1640, "o200k_tokens": 1248}}, "averages_per_payload": {"en_compact_cl100k_tokens": 105.7, "en_compact_o200k_tokens": 105.1, "ar_utf8_pretty_cl100k_tokens": 364.4, "ar_utf8_pretty_o200k_tokens": 230.0, "ar_default_escaped_cl100k_tokens": 889.1, "ar_default_escaped_o200k_tokens": 888.9, "ar_opt_safe_compact_cl100k_tokens": 164.0, "ar_opt_safe_compact_o200k_tokens": 124.8, "ar_opt_aggressive_compact_cl100k_tokens": 164.0, "ar_opt_aggressive_compact_o200k_tokens": 124.8}, "multipliers_vs_en_compact": {"ar_utf8_pretty_cl100k": 3.4475, "ar_utf8_pretty_o200k": 2.1884, "ar_default_escaped_cl100k": 8.4115, "ar_default_escaped_o200k": 8.4577, "ar_opt_safe_compact_cl100k": 1.5516, "ar_opt_safe_compact_o200k": 1.1874, "ar_opt_aggressive_compact_cl100k": 1.5516, "ar_opt_aggressive_compact_o200k": 1.1874}, "savings_pct": {"safe_vs_ar_utf8_pretty_cl100k": 54.99, "safe_vs_ar_utf8_pretty_o200k": 45.74, "aggressive_vs_ar_utf8_pretty_cl100k": 54.99, "aggressive_vs_ar_utf8_pretty_o200k": 45.74, "safe_vs_ar_default_escaped_cl100k": 81.55, "safe_vs_ar_default_escaped_o200k": 85.96}}, "enterprise_cost_simulation": {"10000_workflows_per_month": {"monthly_workflows": 10000, "tiers": {"gpt_4o": {"label": "GPT-4o / GPT-4.1 Tier (o200k_base)", "encoding": "o200k_base", "pricing_usd_per_1m": {"input": 2.5, "output": 10.0}, "monthly_tokens": {"english_input": 20890000, "english_output": 4171500, "arabic_raw_input": 36856000, "arabic_raw_output": 6914000, "arabic_opt_safe_input": 29056000, "arabic_opt_safe_output": 6016000, "arabic_opt_aggressive_input": 29022000, "arabic_opt_aggressive_output": 6007500}, "monthly_cost": {"english": {"USD": 93.94, "SAR": 352.28, "AED": 344.99, "QAR": 341.94, "EGP": 4650.03}, "arabic_raw": {"USD": 161.28, "SAR": 604.8, "AED": 592.3, "QAR": 587.06, "EGP": 7983.36}, "arabic_default_escaped_json": {"USD": 227.17, "SAR": 851.89, "AED": 834.28, "QAR": 826.9, "EGP": 11244.92}, "arabic_opt_safe": {"USD": 132.8, "SAR": 498.0, "AED": 487.71, "QAR": 483.39, "EGP": 6573.6}, "arabic_opt_aggressive": {"USD": 132.63, "SAR": 497.36, "AED": 487.08, "QAR": 482.77, "EGP": 6565.18}}, "arabic_token_tax_monthly_waste": {"USD": 67.34, "SAR": 252.52, "AED": 247.31, "QAR": 245.12, "EGP": 3333.33}, "arabic_token_tax_annual_waste": {"USD": 808.08, "SAR": 3030.3, "AED": 2967.67, "QAR": 2941.41, "EGP": 39999.96}, "monthly_savings_safe": {"USD": 28.48, "SAR": 106.8, "AED": 104.59, "QAR": 103.67, "EGP": 1409.76}, "annual_savings_safe": {"USD": 341.76, "SAR": 1281.6, "AED": 1255.11, "QAR": 1244.01, "EGP": 16917.12}, "monthly_savings_aggressive": {"USD": 28.65, "SAR": 107.44, "AED": 105.22, "QAR": 104.29, "EGP": 1418.18}, "annual_savings_aggressive": {"USD": 343.8, "SAR": 1289.25, "AED": 1262.61, "QAR": 1251.43, "EGP": 17018.1}, "monthly_savings_vs_escaped_json": {"USD": 94.54, "SAR": 354.53, "AED": 347.2, "QAR": 344.13, "EGP": 4679.73}, "annual_savings_vs_escaped_json": {"USD": 1134.48, "SAR": 4254.3, "AED": 4166.38, "QAR": 4129.51, "EGP": 56156.76}, "combined_cost_reduction_safe_pct": 17.66, "combined_cost_reduction_aggressive_pct": 17.76, "combined_cost_reduction_vs_escaped_json_pct": 41.62}, "gpt_4_turbo": {"label": "GPT-4-Turbo / Legacy 100K Tier (cl100k_base)", "encoding": "cl100k_base", "pricing_usd_per_1m": {"input": 10.0, "output": 30.0}, "monthly_tokens": {"english_input": 21158000, "english_output": 4232500, "arabic_raw_input": 72070000, "arabic_raw_output": 14373500, "arabic_opt_safe_input": 56386000, "arabic_opt_safe_output": 12456500, "arabic_opt_aggressive_input": 56284000, "arabic_opt_aggressive_output": 12431000}, "monthly_cost": {"english": {"USD": 338.56, "SAR": 1269.58, "AED": 1243.34, "QAR": 1232.34, "EGP": 16758.47}, "arabic_raw": {"USD": 1151.91, "SAR": 4319.64, "AED": 4230.37, "QAR": 4192.93, "EGP": 57019.3}, "arabic_default_escaped_json": {"USD": 1361.79, "SAR": 5106.69, "AED": 5001.16, "QAR": 4956.9, "EGP": 67408.36}, "arabic_opt_safe": {"USD": 937.56, "SAR": 3515.83, "AED": 3443.17, "QAR": 3412.7, "EGP": 46408.97}, "arabic_opt_aggressive": {"USD": 935.77, "SAR": 3509.14, "AED": 3436.62, "QAR": 3406.2, "EGP": 46320.61}}, "arabic_token_tax_monthly_waste": {"USD": 813.35, "SAR": 3050.06, "AED": 2987.03, "QAR": 2960.59, "EGP": 40260.83}, "arabic_token_tax_annual_waste": {"USD": 9760.2, "SAR": 36600.75, "AED": 35844.33, "QAR": 35527.13, "EGP": 483129.9}, "monthly_savings_safe": {"USD": 214.35, "SAR": 803.81, "AED": 787.2, "QAR": 780.23, "EGP": 10610.33}, "annual_savings_safe": {"USD": 2572.2, "SAR": 9645.75, "AED": 9446.4, "QAR": 9362.81, "EGP": 127323.9}, "monthly_savings_aggressive": {"USD": 216.14, "SAR": 810.51, "AED": 793.76, "QAR": 786.73, "EGP": 10698.68}, "annual_savings_aggressive": {"USD": 2593.62, "SAR": 9726.08, "AED": 9525.07, "QAR": 9440.78, "EGP": 128384.19}, "monthly_savings_vs_escaped_json": {"USD": 426.02, "SAR": 1597.56, "AED": 1564.54, "QAR": 1550.69, "EGP": 21087.74}, "annual_savings_vs_escaped_json": {"USD": 5112.18, "SAR": 19170.68, "AED": 18774.48, "QAR": 18608.34, "EGP": 253052.91}, "combined_cost_reduction_safe_pct": 18.61, "combined_cost_reduction_aggressive_pct": 18.76, "combined_cost_reduction_vs_escaped_json_pct": 31.28}, "claude_sonnet_tier": {"label": "Frontier Reasoning / Claude-Tier Proxy (cl100k_base)", "encoding": "cl100k_base", "pricing_usd_per_1m": {"input": 3.0, "output": 15.0}, "monthly_tokens": {"english_input": 21158000, "english_output": 4232500, "arabic_raw_input": 72070000, "arabic_raw_output": 14373500, "arabic_opt_safe_input": 56386000, "arabic_opt_safe_output": 12456500, "arabic_opt_aggressive_input": 56284000, "arabic_opt_aggressive_output": 12431000}, "monthly_cost": {"english": {"USD": 126.96, "SAR": 476.11, "AED": 466.27, "QAR": 462.14, "EGP": 6284.59}, "arabic_raw": {"USD": 431.81, "SAR": 1619.3, "AED": 1585.83, "QAR": 1571.8, "EGP": 21374.72}, "arabic_default_escaped_json": {"USD": 494.78, "SAR": 1855.41, "AED": 1817.07, "QAR": 1800.99, "EGP": 24491.44}, "arabic_opt_safe": {"USD": 356.01, "SAR": 1335.02, "AED": 1307.43, "QAR": 1295.86, "EGP": 17622.27}, "arabic_opt_aggressive": {"USD": 355.32, "SAR": 1332.44, "AED": 1304.9, "QAR": 1293.35, "EGP": 17588.19}}, "arabic_token_tax_monthly_waste": {"USD": 304.85, "SAR": 1143.19, "AED": 1119.57, "QAR": 1109.66, "EGP": 15090.12}, "arabic_token_tax_annual_waste": {"USD": 3658.21, "SAR": 13718.3, "AED": 13434.78, "QAR": 13315.89, "EGP": 181081.49}, "monthly_savings_safe": {"USD": 75.81, "SAR": 284.28, "AED": 278.4, "QAR": 275.94, "EGP": 3752.45}, "annual_savings_safe": {"USD": 909.68, "SAR": 3411.32, "AED": 3340.81, "QAR": 3311.25, "EGP": 45029.36}, "monthly_savings_aggressive": {"USD": 76.5, "SAR": 286.86, "AED": 280.93, "QAR": 278.44, "EGP": 3786.53}, "annual_savings_aggressive": {"USD": 917.95, "SAR": 3442.3, "AED": 3371.16, "QAR": 3341.32, "EGP": 45438.33}, "monthly_savings_vs_escaped_json": {"USD": 139.46, "SAR": 522.97, "AED": 512.17, "QAR": 507.63, "EGP": 6903.25}, "annual_savings_vs_escaped_json": {"USD": 1673.51, "SAR": 6275.68, "AED": 6145.98, "QAR": 6091.59, "EGP": 82838.94}, "combined_cost_reduction_safe_pct": 17.56, "combined_cost_reduction_aggressive_pct": 17.71, "combined_cost_reduction_vs_escaped_json_pct": 28.19}, "gpt_4o_mini": {"label": "GPT-4o-mini High-Volume Tier (o200k_base)", "encoding": "o200k_base", "pricing_usd_per_1m": {"input": 0.15, "output": 0.6}, "monthly_tokens": {"english_input": 20890000, "english_output": 4171500, "arabic_raw_input": 36856000, "arabic_raw_output": 6914000, "arabic_opt_safe_input": 29056000, "arabic_opt_safe_output": 6016000, "arabic_opt_aggressive_input": 29022000, "arabic_opt_aggressive_output": 6007500}, "monthly_cost": {"english": {"USD": 5.64, "SAR": 21.14, "AED": 20.7, "QAR": 20.52, "EGP": 279.0}, "arabic_raw": {"USD": 9.68, "SAR": 36.29, "AED": 35.54, "QAR": 35.22, "EGP": 479.0}, "arabic_default_escaped_json": {"USD": 13.63, "SAR": 51.11, "AED": 50.06, "QAR": 49.61, "EGP": 674.69}, "arabic_opt_safe": {"USD": 7.97, "SAR": 29.88, "AED": 29.26, "QAR": 29.0, "EGP": 394.42}, "arabic_opt_aggressive": {"USD": 7.96, "SAR": 29.84, "AED": 29.23, "QAR": 28.97, "EGP": 393.91}}, "arabic_token_tax_monthly_waste": {"USD": 4.04, "SAR": 15.15, "AED": 14.84, "QAR": 14.71, "EGP": 200.0}, "arabic_token_tax_annual_waste": {"USD": 48.48, "SAR": 181.82, "AED": 178.06, "QAR": 176.48, "EGP": 2400.0}, "monthly_savings_safe": {"USD": 1.71, "SAR": 6.41, "AED": 6.28, "QAR": 6.22, "EGP": 84.59}, "annual_savings_safe": {"USD": 20.51, "SAR": 76.9, "AED": 75.31, "QAR": 74.64, "EGP": 1015.03}, "monthly_savings_aggressive": {"USD": 1.72, "SAR": 6.45, "AED": 6.31, "QAR": 6.26, "EGP": 85.09}, "annual_savings_aggressive": {"USD": 20.63, "SAR": 77.36, "AED": 75.76, "QAR": 75.09, "EGP": 1021.09}, "monthly_savings_vs_escaped_json": {"USD": 5.67, "SAR": 21.27, "AED": 20.83, "QAR": 20.65, "EGP": 280.78}, "annual_savings_vs_escaped_json": {"USD": 68.07, "SAR": 255.26, "AED": 249.98, "QAR": 247.77, "EGP": 3369.41}, "combined_cost_reduction_safe_pct": 17.66, "combined_cost_reduction_aggressive_pct": 17.76, "combined_cost_reduction_vs_escaped_json_pct": 41.62}}}, "100000_workflows_per_month": {"monthly_workflows": 100000, "tiers": {"gpt_4o": {"label": "GPT-4o / GPT-4.1 Tier (o200k_base)", "encoding": "o200k_base", "pricing_usd_per_1m": {"input": 2.5, "output": 10.0}, "monthly_tokens": {"english_input": 208900000, "english_output": 41715000, "arabic_raw_input": 368560000, "arabic_raw_output": 69140000, "arabic_opt_safe_input": 290560000, "arabic_opt_safe_output": 60160000, "arabic_opt_aggressive_input": 290220000, "arabic_opt_aggressive_output": 60075000}, "monthly_cost": {"english": {"USD": 939.4, "SAR": 3522.75, "AED": 3449.95, "QAR": 3419.42, "EGP": 46500.3}, "arabic_raw": {"USD": 1612.8, "SAR": 6048.0, "AED": 5923.01, "QAR": 5870.59, "EGP": 79833.6}, "arabic_default_escaped_json": {"USD": 2271.7, "SAR": 8518.88, "AED": 8342.82, "QAR": 8268.99, "EGP": 112449.15}, "arabic_opt_safe": {"USD": 1328.0, "SAR": 4980.0, "AED": 4877.08, "QAR": 4833.92, "EGP": 65736.0}, "arabic_opt_aggressive": {"USD": 1326.3, "SAR": 4973.63, "AED": 4870.84, "QAR": 4827.73, "EGP": 65651.85}}, "arabic_token_tax_monthly_waste": {"USD": 673.4, "SAR": 2525.25, "AED": 2473.06, "QAR": 2451.18, "EGP": 33333.3}, "arabic_token_tax_annual_waste": {"USD": 8080.8, "SAR": 30303.0, "AED": 29676.74, "QAR": 29414.11, "EGP": 399999.6}, "monthly_savings_safe": {"USD": 284.8, "SAR": 1068.0, "AED": 1045.93, "QAR": 1036.67, "EGP": 14097.6}, "annual_savings_safe": {"USD": 3417.6, "SAR": 12816.0, "AED": 12551.14, "QAR": 12440.06, "EGP": 169171.2}, "monthly_savings_aggressive": {"USD": 286.5, "SAR": 1074.38, "AED": 1052.17, "QAR": 1042.86, "EGP": 14181.75}, "annual_savings_aggressive": {"USD": 3438.0, "SAR": 12892.5, "AED": 12626.06, "QAR": 12514.32, "EGP": 170181.0}, "monthly_savings_vs_escaped_json": {"USD": 945.4, "SAR": 3545.25, "AED": 3471.98, "QAR": 3441.26, "EGP": 46797.3}, "annual_savings_vs_escaped_json": {"USD": 11344.8, "SAR": 42543.0, "AED": 41663.78, "QAR": 41295.07, "EGP": 561567.6}, "combined_cost_reduction_safe_pct": 17.66, "combined_cost_reduction_aggressive_pct": 17.76, "combined_cost_reduction_vs_escaped_json_pct": 41.62}, "gpt_4_turbo": {"label": "GPT-4-Turbo / Legacy 100K Tier (cl100k_base)", "encoding": "cl100k_base", "pricing_usd_per_1m": {"input": 10.0, "output": 30.0}, "monthly_tokens": {"english_input": 211580000, "english_output": 42325000, "arabic_raw_input": 720700000, "arabic_raw_output": 143735000, "arabic_opt_safe_input": 563860000, "arabic_opt_safe_output": 124565000, "arabic_opt_aggressive_input": 562840000, "arabic_opt_aggressive_output": 124310000}, "monthly_cost": {"english": {"USD": 3385.55, "SAR": 12695.81, "AED": 12433.43, "QAR": 12323.4, "EGP": 167584.73}, "arabic_raw": {"USD": 11519.05, "SAR": 43196.44, "AED": 42303.71, "QAR": 41929.34, "EGP": 570192.98}, "arabic_default_escaped_json": {"USD": 13617.85, "SAR": 51066.94, "AED": 50011.55, "QAR": 49568.97, "EGP": 674083.58}, "arabic_opt_safe": {"USD": 9375.55, "SAR": 35158.31, "AED": 34431.71, "QAR": 34127.0, "EGP": 464089.73}, "arabic_opt_aggressive": {"USD": 9357.7, "SAR": 35091.38, "AED": 34366.15, "QAR": 34062.03, "EGP": 463206.15}}, "arabic_token_tax_monthly_waste": {"USD": 8133.5, "SAR": 30500.62, "AED": 29870.28, "QAR": 29605.94, "EGP": 402608.25}, "arabic_token_tax_annual_waste": {"USD": 97602.0, "SAR": 366007.5, "AED": 358443.34, "QAR": 355271.28, "EGP": 4831299.0}, "monthly_savings_safe": {"USD": 2143.5, "SAR": 8038.12, "AED": 7872.0, "QAR": 7802.34, "EGP": 106103.25}, "annual_savings_safe": {"USD": 25722.0, "SAR": 96457.5, "AED": 94464.04, "QAR": 93628.08, "EGP": 1273239.0}, "monthly_savings_aggressive": {"USD": 2161.35, "SAR": 8105.06, "AED": 7937.56, "QAR": 7867.31, "EGP": 106986.83}, "annual_savings_aggressive": {"USD": 25936.2, "SAR": 97260.75, "AED": 95250.69, "QAR": 94407.77, "EGP": 1283841.9}, "monthly_savings_vs_escaped_json": {"USD": 4260.15, "SAR": 15975.56, "AED": 15645.4, "QAR": 15506.95, "EGP": 210877.43}, "annual_savings_vs_escaped_json": {"USD": 51121.8, "SAR": 191706.75, "AED": 187744.81, "QAR": 186083.35, "EGP": 2530529.1}, "combined_cost_reduction_safe_pct": 18.61, "combined_cost_reduction_aggressive_pct": 18.76, "combined_cost_reduction_vs_escaped_json_pct": 31.28}, "claude_sonnet_tier": {"label": "Frontier Reasoning / Claude-Tier Proxy (cl100k_base)", "encoding": "cl100k_base", "pricing_usd_per_1m": {"input": 3.0, "output": 15.0}, "monthly_tokens": {"english_input": 211580000, "english_output": 42325000, "arabic_raw_input": 720700000, "arabic_raw_output": 143735000, "arabic_opt_safe_input": 563860000, "arabic_opt_safe_output": 124565000, "arabic_opt_aggressive_input": 562840000, "arabic_opt_aggressive_output": 124310000}, "monthly_cost": {"english": {"USD": 1269.62, "SAR": 4761.06, "AED": 4662.66, "QAR": 4621.4, "EGP": 62845.94}, "arabic_raw": {"USD": 4318.12, "SAR": 16192.97, "AED": 15858.31, "QAR": 15717.98, "EGP": 213747.19}, "arabic_default_escaped_json": {"USD": 4947.77, "SAR": 18554.12, "AED": 18170.67, "QAR": 18009.86, "EGP": 244914.37}, "arabic_opt_safe": {"USD": 3560.06, "SAR": 13350.21, "AED": 13074.3, "QAR": 12958.6, "EGP": 176222.72}, "arabic_opt_aggressive": {"USD": 3553.17, "SAR": 13324.39, "AED": 13049.02, "QAR": 12933.54, "EGP": 175881.92}}, "arabic_token_tax_monthly_waste": {"USD": 3048.51, "SAR": 11431.91, "AED": 11195.65, "QAR": 11096.58, "EGP": 150901.24}, "arabic_token_tax_annual_waste": {"USD": 36582.12, "SAR": 137182.95, "AED": 134347.84, "QAR": 133158.92, "EGP": 1810814.94}, "monthly_savings_safe": {"USD": 758.07, "SAR": 2842.76, "AED": 2784.01, "QAR": 2759.37, "EGP": 37524.46}, "annual_savings_safe": {"USD": 9096.84, "SAR": 34113.15, "AED": 33408.14, "QAR": 33112.5, "EGP": 450293.58}, "monthly_savings_aggressive": {"USD": 764.95, "SAR": 2868.58, "AED": 2809.3, "QAR": 2784.44, "EGP": 37865.27}, "annual_savings_aggressive": {"USD": 9179.46, "SAR": 34422.97, "AED": 33711.57, "QAR": 33413.23, "EGP": 454383.27}, "monthly_savings_vs_escaped_json": {"USD": 1394.6, "SAR": 5229.73, "AED": 5121.65, "QAR": 5076.33, "EGP": 69032.45}, "annual_savings_vs_escaped_json": {"USD": 16735.14, "SAR": 62756.78, "AED": 61459.8, "QAR": 60915.91, "EGP": 828389.43}, "combined_cost_reduction_safe_pct": 17.56, "combined_cost_reduction_aggressive_pct": 17.71, "combined_cost_reduction_vs_escaped_json_pct": 28.19}, "gpt_4o_mini": {"label": "GPT-4o-mini High-Volume Tier (o200k_base)", "encoding": "o200k_base", "pricing_usd_per_1m": {"input": 0.15, "output": 0.6}, "monthly_tokens": {"english_input": 208900000, "english_output": 41715000, "arabic_raw_input": 368560000, "arabic_raw_output": 69140000, "arabic_opt_safe_input": 290560000, "arabic_opt_safe_output": 60160000, "arabic_opt_aggressive_input": 290220000, "arabic_opt_aggressive_output": 60075000}, "monthly_cost": {"english": {"USD": 56.36, "SAR": 211.36, "AED": 207.0, "QAR": 205.16, "EGP": 2790.02}, "arabic_raw": {"USD": 96.77, "SAR": 362.88, "AED": 355.38, "QAR": 352.24, "EGP": 4790.02}, "arabic_default_escaped_json": {"USD": 136.3, "SAR": 511.13, "AED": 500.57, "QAR": 496.14, "EGP": 6746.95}, "arabic_opt_safe": {"USD": 79.68, "SAR": 298.8, "AED": 292.62, "QAR": 290.04, "EGP": 3944.16}, "arabic_opt_aggressive": {"USD": 79.58, "SAR": 298.42, "AED": 292.25, "QAR": 289.66, "EGP": 3939.11}}, "arabic_token_tax_monthly_waste": {"USD": 40.4, "SAR": 151.52, "AED": 148.38, "QAR": 147.07, "EGP": 2000.0}, "arabic_token_tax_annual_waste": {"USD": 484.85, "SAR": 1818.18, "AED": 1780.6, "QAR": 1764.85, "EGP": 23999.98}, "monthly_savings_safe": {"USD": 17.09, "SAR": 64.08, "AED": 62.76, "QAR": 62.2, "EGP": 845.86}, "annual_savings_safe": {"USD": 205.06, "SAR": 768.96, "AED": 753.07, "QAR": 746.4, "EGP": 10150.27}, "monthly_savings_aggressive": {"USD": 17.19, "SAR": 64.46, "AED": 63.13, "QAR": 62.57, "EGP": 850.9}, "annual_savings_aggressive": {"USD": 206.28, "SAR": 773.55, "AED": 757.56, "QAR": 750.86, "EGP": 10210.86}, "monthly_savings_vs_escaped_json": {"USD": 56.72, "SAR": 212.71, "AED": 208.32, "QAR": 206.48, "EGP": 2807.84}, "annual_savings_vs_escaped_json": {"USD": 680.69, "SAR": 2552.58, "AED": 2499.83, "QAR": 2477.7, "EGP": 33694.06}, "combined_cost_reduction_safe_pct": 17.66, "combined_cost_reduction_aggressive_pct": 17.76, "combined_cost_reduction_vs_escaped_json_pct": 41.62}}}}};
+    const SAMPLES = [{"doc_id": "fin_01", "vertical": "financial_disclosures", "vertical_label_en": "Financial Disclosures (Tadawul / DFM / EGX30)", "vertical_label_ar": "الإفصاحات المالية (تداول / سوق دبي / البورصة المصرية)", "title_en": "Q3 Interim Consolidated Earnings Release (Tadawul TASI)", "title_ar": "إعلان النتائج المالية الأولية للربع الثالث (تداول)", "region": "Saudi Arabia (TASI)", "english": "Riyadh Industrial Holdings (TASI: 2290) announced interim consolidated revenues of SAR 1,482.6 million for Q3 2026, representing a 14.8% year-on-year increase compared to SAR 1,291.5 million in Q3 2025. Gross profit rose 18.2% to SAR 467.4 million, expanding gross margin by 90 basis points to 31.5%. Net income after Zakat and tax reached SAR 219.8 million, supported by higher domestic industrial demand and lower freight unit costs across the Riyadh and Dammam distribution corridors.", "arabic_raw": "‏أعلنت شركة الرياض القابضة للصناعات (‎TASI: 2290‏) عن تحقيق إيـــرادات موحدة أولية بقيمة ١٬٤٨٢٫٦ مليون ريال سعودي خلال الربع الثالث من عام ٢٠٢٦، بنمو سنوي نسبته ١٤٫٨٪ مقارنةً بمبلغ ١٬٢٩١٫٥ مليون ريال في الربع المماثل من عام ٢٠٢٥. وارتفع إجمالي الربـــح بنسبة ١٨٫٢٪ ليصل إلى ٤٦٧٫٤ مليون ريال، مما رفع هامش الربح الإجمالي بمقدار ٩٠ نقطة أساس إلى ٣١٫٥٪. وبلغ صافي الدخل بعد الزكاة والضريبة ٢١٩٫٨ مليون ريال، مدعوماً بارتفاع الطلب الصناعي المحلي وانخفاض تكلفة الشحن للوحدة عبر ممرات التوزيع في الرياض والدمام.", "arabic_safe": "أعلنت شركة الرياض القابضة للصناعات (TASI: 2290) عن تحقيق إيرادات موحدة أولية بقيمة 1,482.6 مليون ريال سعودي خلال الربع الثالث من عام 2026، بنمو سنوي نسبته 14.8% مقارنة بمبلغ 1,291.5 مليون ريال في الربع المماثل من عام 2025. وارتفع إجمالي الربح بنسبة 18.2% ليصل إلى 467.4 مليون ريال، مما رفع هامش الربح الإجمالي بمقدار 90 نقطة أساس إلى 31.5%. وبلغ صافي الدخل بعد الزكاة والضريبة 219.8 مليون ريال، مدعوما بارتفاع الطلب الصناعي المحلي وانخفاض تكلفة الشحن للوحدة عبر ممرات التوزيع في الرياض والدمام.", "arabic_aggressive": "أعلنت شركة الرياض القابضة للصناعات (TASI: 2290) عن تحقيق إيرادات موحدة أولية بقيمة 1,482.6 مليون ريال سعودي خلال الربع الثالث من عام 2026, بنمو سنوي نسبته 14.8% مقارنة بمبلغ 1,291.5 مليون ريال في الربع المماثل من عام 2025. وارتفع إجمالي الربح بنسبة 18.2% ليصل إلى 467.4 مليون ريال, مما رفع هامش الربح الإجمالي بمقدار 90 نقطة أساس إلى 31.5%. وبلغ صافي الدخل بعد الزكاة والضريبة 219.8 مليون ريال, مدعوما بارتفاع الطلب الصناعي المحلي وانخفاض تكلفة الشحن للوحدة عبر ممرات التوزيع في الرياض والدمام.", "metrics": {"en_cl100k": 127, "en_o200k": 128, "ar_raw_cl100k": 433, "ar_raw_o200k": 199, "ar_safe_cl100k": 345, "ar_safe_o200k": 176, "ar_agg_cl100k": 345, "ar_agg_o200k": 176, "tax_cl100k": 3.4094, "tax_o200k": 1.5547, "safe_cl100k_pct": 20.32, "safe_o200k_pct": 11.56}}, {"doc_id": "fin_02", "vertical": "financial_disclosures", "vertical_label_en": "Financial Disclosures (Tadawul / DFM / EGX30)", "vertical_label_ar": "الإفصاحات المالية (تداول / سوق دبي / البورصة المصرية)", "title_en": "Cash Dividend Distribution Announcement (Dubai DFM)", "title_ar": "إعلان توزيع أرباح نقدية للمساهمين (سوق دبي المالي)", "region": "UAE (DFM)", "english": "The Board of Directors of Emirates Logistics & Ports PJSC (DFM: ELPP) approved an interim cash dividend distribution of AED 385.0 million for H1 2026, equivalent to AED 0.14 per ordinary share or 14.0% of paid-up share capital. Shareholders registered in the Dubai Financial Market depository by the record date of 24 September 2026 will receive direct electronic disbursements within 15 business days via their designated clearing banks.", "arabic_raw": "‏وافق مجلس إدارة شركة الإمارات للخدمات اللوجستية والموانئ ش.م.ع (‎DFM: ELPP‏) على توزيـــع أرباح نقدية مرحلية بقيمة ٣٨٥٫٠ مليون درهم إماراتي عن النصف الأول من عام ٢٠٢٦، بواقع ٠٫١٤ درهم لكل سهم عادي أو ما يعادل ١٤٫٠٪ من رأس المال المدفوع. وسوف يحصل المساهمون المقيدون في سجل الإيداع لدى سوق دبي المالي بتاريخ الاستحقاق ٢٤ سبتمبر ٢٠٢٦ على التحويلات الإلكترونية المباشرة خلال ١٥ يوم عمل عبر بنوك المقاصة المعتمدة لديهم.", "arabic_safe": "وافق مجلس إدارة شركة الإمارات للخدمات اللوجستية والموانئ ش.م.ع (DFM: ELPP) على توزيع أرباح نقدية مرحلية بقيمة 385.0 مليون درهم إماراتي عن النصف الأول من عام 2026، بواقع 0.14 درهم لكل سهم عادي أو ما يعادل 14.0% من رأس المال المدفوع. وسوف يحصل المساهمون المقيدون في سجل الإيداع لدى سوق دبي المالي بتاريخ الاستحقاق 24 سبتمبر 2026 على التحويلات الإلكترونية المباشرة خلال 15 يوم عمل عبر بنوك المقاصة المعتمدة لديهم.", "arabic_aggressive": "وافق مجلس إدارة شركة الإمارات للخدمات اللوجستية والموانئ ش.م.ع (DFM: ELPP) على توزيع أرباح نقدية مرحلية بقيمة 385.0 مليون درهم إماراتي عن النصف الأول من عام 2026, بواقع 0.14 درهم لكل سهم عادي أو ما يعادل 14.0% من رأس المال المدفوع. وسوف يحصل المساهمون المقيدون في سجل الإيداع لدى سوق دبي المالي بتاريخ الاستحقاق 24 سبتمبر 2026 على التحويلات الإلكترونية المباشرة خلال 15 يوم عمل عبر بنوك المقاصة المعتمدة لديهم.", "metrics": {"en_cl100k": 101, "en_o200k": 100, "ar_raw_cl100k": 322, "ar_raw_o200k": 148, "ar_safe_cl100k": 275, "ar_safe_o200k": 134, "ar_agg_cl100k": 275, "ar_agg_o200k": 134, "tax_cl100k": 3.1881, "tax_o200k": 1.48, "safe_cl100k_pct": 14.6, "safe_o200k_pct": 9.46}}, {"doc_id": "reg_01", "vertical": "regulatory_compliance", "vertical_label_en": "Regulatory Compliance (SDAIA PDPL / DIFC / QDPPL)", "vertical_label_ar": "الامتثال التنظيمي (حماية البيانات / سدايا / DIFC)", "title_en": "Saudi SDAIA PDPL Personal Data Breach Notification Clause", "title_ar": "بند الإبلاغ عن تسرب البيانات الشخصية وفق نظام سدايا", "region": "Saudi Arabia (SDAIA PDPL)", "english": "Under Article 20 of the Saudi Personal Data Protection Law (PDPL) and its Implementing Regulations issued by SDAIA, the Data Controller must notify the Competent Authority within 72 hours of becoming aware of any personal data breach that may cause material harm to data subjects. The notification must describe the categories of affected records, estimated headcount, root cause analysis, and immediate containment measures.", "arabic_raw": "‏بموجب المادة ٢٠ من نظام حماية البيانات الشخصية السعودي ولائحته التنفيذية الصادرة عن الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)، يَلْتَزِمُ المُتَحَكِّمُ بإشعار الجهة المختصة خلال ٧٢ ساعة من علمه بأي تسرّب للبيانات الشخصية قد يُلحق ضرراً جسيماً بأصحاب البيانات. ويجب أن يتضمن الإشعار وصفاً لفئات السجلات المتأثرة، والعدد التقديري للمتضررين، وتحليل السبب الجذري، وإجراءات الاحتواء الفورية المتخذة.", "arabic_safe": "بموجب المادة 20 من نظام حماية البيانات الشخصية السعودي ولائحته التنفيذية الصادرة عن الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)، يلتزم المتحكم بإشعار الجهة المختصة خلال 72 ساعة من علمه بأي تسرب للبيانات الشخصية قد يلحق ضررا جسيما بأصحاب البيانات. ويجب أن يتضمن الإشعار وصفا لفئات السجلات المتأثرة، والعدد التقديري للمتضررين، وتحليل السبب الجذري، وإجراءات الاحتواء الفورية المتخذة.", "arabic_aggressive": "بموجب المادة 20 من نظام حماية البيانات الشخصية السعودي ولائحته التنفيذية الصادرة عن الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا), يلتزم المتحكم بإشعار الجهة المختصة خلال 72 ساعة من علمه بأي تسرب للبيانات الشخصية قد يلحق ضررا جسيما بأصحاب البيانات. ويجب أن يتضمن الإشعار وصفا لفئات السجلات المتأثرة, والعدد التقديري للمتضررين, وتحليل السبب الجذري, وإجراءات الاحتواء الفورية المتخذة.", "metrics": {"en_cl100k": 79, "en_o200k": 78, "ar_raw_cl100k": 295, "ar_raw_o200k": 140, "ar_safe_cl100k": 268, "ar_safe_o200k": 123, "ar_agg_cl100k": 267, "ar_agg_o200k": 123, "tax_cl100k": 3.7342, "tax_o200k": 1.7949, "safe_cl100k_pct": 9.15, "safe_o200k_pct": 12.14}}, {"doc_id": "reg_02", "vertical": "regulatory_compliance", "vertical_label_en": "Regulatory Compliance (SDAIA PDPL / DIFC / QDPPL)", "vertical_label_ar": "الامتثال التنظيمي (حماية البيانات / سدايا / DIFC)", "title_en": "UAE DIFC Data Protection Regulation 10 — Autonomous AI Systems", "title_ar": "لائحة حماية البيانات رقم ١٠ لمركز دبي المالي — الأنظمة الذكية المستقلة", "region": "UAE (DIFC Reg 10)", "english": "Pursuant to DIFC Data Protection Regulation 10 governing Autonomous and Semi-Autonomous Systems, any deployer operating high-risk generative AI or automated decision engines must appoint an Autonomous Systems Officer, publish a plain-language algorithmic transparency notice, maintain human-in-the-loop override controls, and conduct annual bias and drift audits logged for inspection by the DIFC Commissioner.", "arabic_raw": "‏استناداً إلى لائحة حماية البيانات رقم ١٠ الصادرة عن مركز دبي المالي العالمي بشأن الأنظمة المستقلة وشبه المستقلة، يَتَعَيَّنُ على كل جهة مُشَغِّلَة لأنظمة ذكاء اصطناعي توليدي عالية المخاطر أو محركات قرار آلي تعيين مسؤول للأنظمة المستقلة، ونشر إشعار شفافية خوارزمية بلغة واضحة، وتوفير ضوابط تدخل بشري لإلغاء القرار، وإجراء تدقيق سنوي للتحيز والانحراف يُحفظ للفحص من قِبل مفوض المركز.", "arabic_safe": "استنادا إلى لائحة حماية البيانات رقم 10 الصادرة عن مركز دبي المالي العالمي بشأن الأنظمة المستقلة وشبه المستقلة، يتعين على كل جهة مشغلة لأنظمة ذكاء اصطناعي توليدي عالية المخاطر أو محركات قرار آلي تعيين مسؤول للأنظمة المستقلة، ونشر إشعار شفافية خوارزمية بلغة واضحة، وتوفير ضوابط تدخل بشري لإلغاء القرار، وإجراء تدقيق سنوي للتحيز والانحراف يحفظ للفحص من قبل مفوض المركز.", "arabic_aggressive": "استنادا إلى لائحة حماية البيانات رقم 10 الصادرة عن مركز دبي المالي العالمي بشأن الأنظمة المستقلة وشبه المستقلة, يتعين على كل جهة مشغلة لأنظمة ذكاء اصطناعي توليدي عالية المخاطر أو محركات قرار آلي تعيين مسؤول للأنظمة المستقلة, ونشر إشعار شفافية خوارزمية بلغة واضحة, وتوفير ضوابط تدخل بشري لإلغاء القرار, وإجراء تدقيق سنوي للتحيز والانحراف يحفظ للفحص من قبل مفوض المركز.", "metrics": {"en_cl100k": 75, "en_o200k": 73, "ar_raw_cl100k": 280, "ar_raw_o200k": 126, "ar_safe_cl100k": 260, "ar_safe_o200k": 110, "ar_agg_cl100k": 260, "ar_agg_o200k": 110, "tax_cl100k": 3.7333, "tax_o200k": 1.726, "safe_cl100k_pct": 7.14, "safe_o200k_pct": 12.7}}, {"doc_id": "con_01", "vertical": "commercial_contracts", "vertical_label_en": "Commercial Contracts (MSA / SLA / NDA / Procurement)", "vertical_label_ar": "العقود التجارية (MSA / SLA / عدم الإفصاح / المشتريات)", "title_en": "Master Services Agreement (MSA) — Scope & Change Orders", "title_ar": "اتفاقية الخدمات الإطارية — نطاق العمل وأوامر التغيير", "region": "Saudi Arabia / GCC", "english": "Article 4 — Scope of Services and Change Control: The Service Provider shall execute all deliverables specified in each signed Statement of Work (SOW) in strict accordance with industry-standard engineering practices. No material modification to scope, milestone schedules, or fees shall be binding unless memorialized in a written Change Order signed by authorized representatives of both Parties.", "arabic_raw": "المـــادة ٤ — نطـــاق الخدمـــات وضبط التغييـــر:   يَلْتَزِمُ مُقَدِّمُ الخِدْمَةِ بتنفيذ جميع المُخرجات المُحدَّدة في كل بيان عمل مُوقَّع وفقاً لأعلى المعايير الهندسية المعتمدة في الصناعة.   ولا يُعْتَبَرُ أي تعديل جوهري على النطاق أو الجداول الزمنية للمراحل أو الأتعاب مُلزِماً لأيٍّ من الطـــرفين ما لم يُوثَّق في أمر تغيير كتابي مُوقَّع من الممثلين المُفوَّضين لكلا الطـــرفين.", "arabic_safe": "المادة 4 — نطاق الخدمات وضبط التغيير: يلتزم مقدم الخدمة بتنفيذ جميع المخرجات المحددة في كل بيان عمل موقع وفقا لأعلى المعايير الهندسية المعتمدة في الصناعة. ولا يعتبر أي تعديل جوهري على النطاق أو الجداول الزمنية للمراحل أو الأتعاب ملزما لأي من الطرفين ما لم يوثق في أمر تغيير كتابي موقع من الممثلين المفوضين لكلا الطرفين.", "arabic_aggressive": "المادة 4 - نطاق الخدمات وضبط التغيير: يلتزم مقدم الخدمة بتنفيذ جميع المخرجات المحددة في كل بيان عمل موقع وفقا لأعلى المعايير الهندسية المعتمدة في الصناعة. ولا يعتبر أي تعديل جوهري على النطاق أو الجداول الزمنية للمراحل أو الأتعاب ملزما لأي من الطرفين ما لم يوثق في أمر تغيير كتابي موقع من الممثلين المفوضين لكلا الطرفين.", "metrics": {"en_cl100k": 69, "en_o200k": 69, "ar_raw_cl100k": 302, "ar_raw_o200k": 153, "ar_safe_cl100k": 217, "ar_safe_o200k": 93, "ar_agg_cl100k": 217, "ar_agg_o200k": 93, "tax_cl100k": 4.3768, "tax_o200k": 2.2174, "safe_cl100k_pct": 28.15, "safe_o200k_pct": 39.22}}, {"doc_id": "con_02", "vertical": "commercial_contracts", "vertical_label_en": "Commercial Contracts (MSA / SLA / NDA / Procurement)", "vertical_label_ar": "العقود التجارية (MSA / SLA / عدم الإفصاح / المشتريات)", "title_en": "Enterprise SLA Uptime Commitment & Service Credit Schedule", "title_ar": "اتفاقية مستوى الخدمة (SLA) وجدول خصومات الإتاحة", "region": "UAE / GCC", "english": "Article 7 — Service Level Availability and Credits: Provider guarantees 99.95% monthly production uptime excluding scheduled maintenance windows announced at least 72 hours in advance. If monthly availability falls between 99.50% and 99.94%, Client shall receive a 10% monthly fee credit; below 99.50%, Client shall receive a 25% credit, and three consecutive breach months entitle Client to terminate without penalty.", "arabic_raw": "المـــادة ٧ — التـــزام الإتاحة وخصومـــات مستوى الخدمة:   يَضْمَنُ مُقَدِّمُ الخِدْمَةِ إتاحة تشغيلية شهرية بنسبة ٩٩٫٩٥٪ باستثناء نوافذ الصيانة المجدولة المُعلَن عنها قبل ٧٢ ساعة على الأقل.   وإذا انخفضت الإتاحة الشهرية بين ٩٩٫٥٠٪ و٩٩٫٩٤٪، يَسْتَحِقُّ العميـــل رصيد خصم بنسبة ١٠٪ من الرسوم الشهرية؛ وإذا هبطت دون ٩٩٫٥٠٪ يَسْتَحِقُّ خصماً بنسبة ٢٥٪، كما يُخوِّل الإخلال لثلاثة أشهر متتالية العميـــل إنهاء العقد دون أي غرامة.", "arabic_safe": "المادة 7 — التزام الإتاحة وخصومات مستوى الخدمة: يضمن مقدم الخدمة إتاحة تشغيلية شهرية بنسبة 99.95% باستثناء نوافذ الصيانة المجدولة المعلن عنها قبل 72 ساعة على الأقل. وإذا انخفضت الإتاحة الشهرية بين 99.50% و99.94%، يستحق العميل رصيد خصم بنسبة 10% من الرسوم الشهرية؛ وإذا هبطت دون 99.50% يستحق خصما بنسبة 25%، كما يخول الإخلال لثلاثة أشهر متتالية العميل إنهاء العقد دون أي غرامة.", "arabic_aggressive": "المادة 7 - التزام الإتاحة وخصومات مستوى الخدمة: يضمن مقدم الخدمة إتاحة تشغيلية شهرية بنسبة 99.95% باستثناء نوافذ الصيانة المجدولة المعلن عنها قبل 72 ساعة على الأقل. وإذا انخفضت الإتاحة الشهرية بين 99.50% و99.94%, يستحق العميل رصيد خصم بنسبة 10% من الرسوم الشهرية; وإذا هبطت دون 99.50% يستحق خصما بنسبة 25%, كما يخول الإخلال لثلاثة أشهر متتالية العميل إنهاء العقد دون أي غرامة.", "metrics": {"en_cl100k": 88, "en_o200k": 88, "ar_raw_cl100k": 378, "ar_raw_o200k": 198, "ar_safe_cl100k": 265, "ar_safe_o200k": 134, "ar_agg_cl100k": 262, "ar_agg_o200k": 132, "tax_cl100k": 4.2955, "tax_o200k": 2.25, "safe_cl100k_pct": 29.89, "safe_o200k_pct": 32.32}}, {"doc_id": "sup_01", "vertical": "customer_support_whatsapp", "vertical_label_en": "Customer Support (Gulf & Egyptian WhatsApp/CRM)", "vertical_label_ar": "دعم العملاء (واتساب الأعمال وأنظمة CRM الخليجية والمصرية)", "title_en": "Delayed Express E-Commerce Order — Riyadh WhatsApp Ticket", "title_ar": "تأخر شحنة تجارة إلكترونية سريعة — تذكرة واتساب الرياض", "region": "Saudi Arabia (Riyadh)", "english": "Hello support team, my express order #RYD-884921 paid via Mada (SAR 1,245) was scheduled for delivery yesterday between 4 PM and 8 PM in Al-Olaya, Riyadh, but the tracking status has been stuck at 'Out for Delivery' for 26 hours and the courier never called. Please confirm the exact delivery slot today or cancel and refund my card immediately.", "arabic_raw": "‎السلام عليكم فريق الدعم، لو سمحتوااا طلبي السريع رقم ‎#RYD-884921‏ المدفوع عبر مدى (١٬٢٤٥ ريال) كان موعد توصيله أمس بين الساعة ٤ عصراً و٨ مساءً في حي العليا بالرياض، بس حالة التتبع معلّقة على «خرج للتوصيل» من ٢٦ ساعة والمندوب ما اتصل أبداً!! تأخـير غير مقبول الصراحة، فضلاً أكدوا لي موعد التوصيل الدقيق اليوم ضـروري أو ألغوا الطلب ورجّعوا المبلغ لبطاقتي فوراً؟؟", "arabic_safe": "السلام عليكم فريق الدعم، لو سمحتوااا طلبي السريع رقم #RYD-884921 المدفوع عبر مدى (1,245 ريال) كان موعد توصيله أمس بين الساعة 4 عصرا و8 مساء في حي العليا بالرياض، بس حالة التتبع معلقة على «خرج للتوصيل» من 26 ساعة والمندوب ما اتصل أبدا!! تأخير غير مقبول الصراحة، فضلا أكدوا لي موعد التوصيل الدقيق اليوم ضروري أو ألغوا الطلب ورجعوا المبلغ لبطاقتي فورا؟؟", "arabic_aggressive": "السلام عليكم فريق الدعم, لو سمحتوا طلبي السريع رقم #RYD-884921 المدفوع عبر مدى (1,245 ريال) كان موعد توصيله أمس بين الساعة 4 عصرا و8 مساء في حي العليا بالرياض, بس حالة التتبع معلقة على \"خرج للتوصيل\" من 26 ساعة والمندوب ما اتصل أبدا! تأخير غير مقبول الصراحة, فضلا أكدوا لي موعد التوصيل الدقيق اليوم ضروري أو ألغوا الطلب ورجعوا المبلغ لبطاقتي فورا?", "metrics": {"en_cl100k": 84, "en_o200k": 83, "ar_raw_cl100k": 282, "ar_raw_o200k": 133, "ar_safe_cl100k": 250, "ar_safe_o200k": 119, "ar_agg_cl100k": 245, "ar_agg_o200k": 117, "tax_cl100k": 3.3571, "tax_o200k": 1.6024, "safe_cl100k_pct": 11.35, "safe_o200k_pct": 10.53}}, {"doc_id": "sup_02", "vertical": "customer_support_whatsapp", "vertical_label_en": "Customer Support (Gulf & Egyptian WhatsApp/CRM)", "vertical_label_ar": "دعم العملاء (واتساب الأعمال وأنظمة CRM الخليجية والمصرية)", "title_en": "Enterprise Fiber Internet Outage — Cairo CRM Escalation", "title_ar": "انقطاع خط إنترنت فايبر للشركات — تصعيد دعم القاهرة", "region": "Egypt (Cairo)", "english": "Urgent ticket for business fiber circuit #CAI-FIB-4410 in New Cairo Fifth Settlement. Our dedicated 500 Mbps symmetrical link dropped completely at 09:15 AM with a solid red LOS indicator on the optical router, halting 45 call-center agents. We already rebooted the ONT twice. Please dispatch a field fiber splicing engineer under our 4-hour gold SLA immediately.", "arabic_raw": "‏بلاغ عاجل جـداً بخصوص خط الفايبر التجاري رقم ‎#CAI-FIB-4410‏ في التجمع الخامس بالقاهرة الجديدة. الخط المخصص بسرعة ٥٠٠ ميجا وقع بالكامل الساعة ٩:١٥ صباحاً ولمبة ‎LOS‏ منوّرة أحمر ثابت على الراوتر الضوئي، وده وقّف شغل ٤٥ موظف في مركز الاتصال!! عملنا إعادة تشغيل لجهاز ‎ONT‏ مرتين ومفيش نتيجة. لو سمحتوااا ابعتوا مهندس لحام فايبر ميداني فوراً وفق اتفاقية مستوى الخدمة الذهبية خلال ٤ ساعات.", "arabic_safe": "بلاغ عاجل جدا بخصوص خط الفايبر التجاري رقم #CAI-FIB-4410 في التجمع الخامس بالقاهرة الجديدة. الخط المخصص بسرعة 500 ميجا وقع بالكامل الساعة 9:15 صباحا ولمبة LOS منورة أحمر ثابت على الراوتر الضوئي، وده وقف شغل 45 موظف في مركز الاتصال!! عملنا إعادة تشغيل لجهاز ONT مرتين ومفيش نتيجة. لو سمحتوااا ابعتوا مهندس لحام فايبر ميداني فورا وفق اتفاقية مستوى الخدمة الذهبية خلال 4 ساعات.", "arabic_aggressive": "بلاغ عاجل جدا بخصوص خط الفايبر التجاري رقم #CAI-FIB-4410 في التجمع الخامس بالقاهرة الجديدة. الخط المخصص بسرعة 500 ميجا وقع بالكامل الساعة 9:15 صباحا ولمبة LOS منورة أحمر ثابت على الراوتر الضوئي, وده وقف شغل 45 موظف في مركز الاتصال! عملنا إعادة تشغيل لجهاز ONT مرتين ومفيش نتيجة. لو سمحتوا ابعتوا مهندس لحام فايبر ميداني فورا وفق اتفاقية مستوى الخدمة الذهبية خلال 4 ساعات.", "metrics": {"en_cl100k": 84, "en_o200k": 81, "ar_raw_cl100k": 295, "ar_raw_o200k": 137, "ar_safe_cl100k": 261, "ar_safe_o200k": 121, "ar_agg_cl100k": 259, "ar_agg_o200k": 119, "tax_cl100k": 3.5119, "tax_o200k": 1.6914, "safe_cl100k_pct": 11.53, "safe_o200k_pct": 11.68}}, {"doc_id": "hlt_01", "vertical": "healthcare_claims", "vertical_label_en": "Healthcare Claims (NPHIES / DHA / Clinical Notes)", "vertical_label_ar": "مطالبات الرعاية الصحية (نفيس / هيئة صحة دبي / التقارير السريرية)", "title_en": "NPHIES Lumbar Spine MRI Pre-Authorization Request", "title_ar": "طلب موافقة مسبقة لأشعة الرنين المغناطيسي للفقرات القطنية (نفيس)", "region": "Saudi Arabia (NPHIES)", "english": "NPHIES Pre-Authorization #PA-2026-88412: 47-year-old male presenting with 8 weeks of progressive lumbar radiculopathy (ICD-10: M51.16) radiating to the left calf, positive straight-leg raise at 35 degrees, and failed 6-week conservative NSAID and physical therapy regimen. Requesting non-contrast Lumbar Spine MRI (CPT: 72148) to evaluate L4-L5 disc herniation and nerve-root compression.", "arabic_raw": "‏طلب موافقة مسبقة عبر منصة نفيس رقم ‎#PA-2026-88412‏: مريض ذكر يبلغ من العمر ٤٧ عاماً يشكو منذ ٨ أسابيع من اعتلال جذور الأعصاب القطنية (‎ICD-10: M51.16‏) ممتد إلى الساق اليسرى، مع إيجابية اختبار رفع الساق المستقيمة عند ٣٥ درجة، وعدم الاستجابة للعلاج التحفظي بمضادات الالتهاب والعلاج الطبيعي لمدة ٦ أسابيع. نطلب الموافقة على تصوير بالرنين المغناطيسي للعمود الفقري القطني بدون صبغة (‎CPT: 72148‏) لتقييم انزلاق القرص ‎L4-L5‏ وضغط الجذر العصبي.", "arabic_safe": "طلب موافقة مسبقة عبر منصة نفيس رقم #PA-2026-88412: مريض ذكر يبلغ من العمر 47 عاما يشكو منذ 8 أسابيع من اعتلال جذور الأعصاب القطنية (ICD-10: M51.16) ممتد إلى الساق اليسرى، مع إيجابية اختبار رفع الساق المستقيمة عند 35 درجة، وعدم الاستجابة للعلاج التحفظي بمضادات الالتهاب والعلاج الطبيعي لمدة 6 أسابيع. نطلب الموافقة على تصوير بالرنين المغناطيسي للعمود الفقري القطني بدون صبغة (CPT: 72148) لتقييم انزلاق القرص L4-L5 وضغط الجذر العصبي.", "arabic_aggressive": "طلب موافقة مسبقة عبر منصة نفيس رقم #PA-2026-88412: مريض ذكر يبلغ من العمر 47 عاما يشكو منذ 8 أسابيع من اعتلال جذور الأعصاب القطنية (ICD-10: M51.16) ممتد إلى الساق اليسرى, مع إيجابية اختبار رفع الساق المستقيمة عند 35 درجة, وعدم الاستجابة للعلاج التحفظي بمضادات الالتهاب والعلاج الطبيعي لمدة 6 أسابيع. نطلب الموافقة على تصوير بالرنين المغناطيسي للعمود الفقري القطني بدون صبغة (CPT: 72148) لتقييم انزلاق القرص L4-L5 وضغط الجذر العصبي.", "metrics": {"en_cl100k": 106, "en_o200k": 103, "ar_raw_cl100k": 319, "ar_raw_o200k": 162, "ar_safe_cl100k": 295, "ar_safe_o200k": 151, "ar_agg_cl100k": 295, "ar_agg_o200k": 151, "tax_cl100k": 3.0094, "tax_o200k": 1.5728, "safe_cl100k_pct": 7.52, "safe_o200k_pct": 6.79}}, {"doc_id": "hlt_02", "vertical": "healthcare_claims", "vertical_label_en": "Healthcare Claims (NPHIES / DHA / Clinical Notes)", "vertical_label_ar": "مطالبات الرعاية الصحية (نفيس / هيئة صحة دبي / التقارير السريرية)", "title_en": "Inpatient Cardiology NSTEMI Discharge Summary (DHA eClaimLink)", "title_ar": "ملخص خروج مريض قلبية بعد قسطرة شريانية (هيئة صحة دبي)", "region": "UAE (DHA)", "english": "Discharge Summary (DHA Encounter #ENC-44901): 61-year-old female admitted for Non-ST-Elevation Myocardial Infarction (ICD-10: I21.4) with peak high-sensitivity Troponin-I of 1,420 ng/L. Underwent successful percutaneous coronary intervention (CPT: 92928) with one drug-eluting stent placed in the proximal LAD artery. Discharged stable after 3 inpatient days on dual antiplatelet therapy, high-intensity statin, and cardiology clinic follow-up in 14 days.", "arabic_raw": "‏ملخص الخروج السريري (رقم الزيارة ‎#ENC-44901‏): مريضة أنثى عمرها ٦١ عاماً أُدْخِلَت بسبب احتشاء عضلة القلب غير المصحوب بارتفاع قطعة ‎ST‏ (‎ICD-10: I21.4‏) مع وصول تروبونين القلب عالي الحساسية إلى ١٬٤٢٠ نانوغرام/لتر. خضعت لتدخل تاجي عن طريق الجلد بنجاح (‎CPT: 92928‏) مع تركيب دعامة دوائية في الشريان الأمامي النازل القريب. خرجت بحالة مستقرة بعد ٣ أيام تنويم على علاج مزدوج مضاد للصفائح وستاتين عالي الكثافة وموعد متابعة في عيادة القلب بعد ١٤ يوماً.", "arabic_safe": "ملخص الخروج السريري (رقم الزيارة #ENC-44901): مريضة أنثى عمرها 61 عاما أدخلت بسبب احتشاء عضلة القلب غير المصحوب بارتفاع قطعة ST (ICD-10: I21.4) مع وصول تروبونين القلب عالي الحساسية إلى 1,420 نانوغرام/لتر. خضعت لتدخل تاجي عن طريق الجلد بنجاح (CPT: 92928) مع تركيب دعامة دوائية في الشريان الأمامي النازل القريب. خرجت بحالة مستقرة بعد 3 أيام تنويم على علاج مزدوج مضاد للصفائح وستاتين عالي الكثافة وموعد متابعة في عيادة القلب بعد 14 يوما.", "arabic_aggressive": "ملخص الخروج السريري (رقم الزيارة #ENC-44901): مريضة أنثى عمرها 61 عاما أدخلت بسبب احتشاء عضلة القلب غير المصحوب بارتفاع قطعة ST (ICD-10: I21.4) مع وصول تروبونين القلب عالي الحساسية إلى 1,420 نانوغرام/لتر. خضعت لتدخل تاجي عن طريق الجلد بنجاح (CPT: 92928) مع تركيب دعامة دوائية في الشريان الأمامي النازل القريب. خرجت بحالة مستقرة بعد 3 أيام تنويم على علاج مزدوج مضاد للصفائح وستاتين عالي الكثافة وموعد متابعة في عيادة القلب بعد 14 يوما.", "metrics": {"en_cl100k": 123, "en_o200k": 120, "ar_raw_cl100k": 339, "ar_raw_o200k": 176, "ar_safe_cl100k": 303, "ar_safe_o200k": 159, "ar_agg_cl100k": 303, "ar_agg_o200k": 159, "tax_cl100k": 2.7561, "tax_o200k": 1.4667, "safe_cl100k_pct": 10.62, "safe_o200k_pct": 9.66}}, {"doc_id": "erp_01", "vertical": "erp_rag_chunks", "vertical_label_en": "ERP RAG Chunks & ReAct JSON Payloads (SAP / ZATCA)", "vertical_label_ar": "مقاطع أنظمة ERP وبيانات JSON لوكلاء الذكاء الاصطناعي", "title_en": "SAP S/4HANA Three-Way Invoice Matching & ZATCA VAT Chunk", "title_ar": "مطابقة فواتير SAP الثلاثية وضريبة القيمة المضافة (زاتكا)", "region": "Saudi Arabia (SAP/ZATCA)", "english": "ERP Policy Chunk — Three-Way Invoice Matching (SAP MM): Every supplier invoice exceeding SAR 25,000 must pass automated 3-way validation matching Purchase Order price, Warehouse Goods Receipt quantity, and ZATCA Phase-2 tax invoice XML hash. Price variances above 2.0% or quantity shortages trigger an automatic payment block (Code R) routed to Procurement Finance for exception sign-off.", "arabic_raw": "‏مقطع سياسة ‎ERP‏ — المطابقة الثلاثية للفواتير (‎SAP MM‏):   يجب أن تجتاز كل فاتورة مورد تتجاوز قيمتها ٢٥٬٠٠٠ ريال سعودي التحقق الثلاثي الآلي بمطابقة سعر أمر الشراء، وكمية سند استلام المستودع، وبصمة ملف ‎XML‏ لفاتورة المرحلة الثانية من هيئة الزكاة والضريبة. وأي فروقات سعرية تتجاوز ٢٫٠٪ أو نقص في الكمية تُفعّل حظر سداد تلقائي (الرمز ‎R‏) يُحال لمالية المشتريات للاعتماد الاستثنائي.", "arabic_safe": "مقطع سياسة ERP — المطابقة الثلاثية للفواتير (SAP MM): يجب أن تجتاز كل فاتورة مورد تتجاوز قيمتها 25,000 ريال سعودي التحقق الثلاثي الآلي بمطابقة سعر أمر الشراء، وكمية سند استلام المستودع، وبصمة ملف XML لفاتورة المرحلة الثانية من هيئة الزكاة والضريبة. وأي فروقات سعرية تتجاوز 2.0% أو نقص في الكمية تفعل حظر سداد تلقائي (الرمز R) يحال لمالية المشتريات للاعتماد الاستثنائي.", "arabic_aggressive": "مقطع سياسة ERP - المطابقة الثلاثية للفواتير (SAP MM): يجب أن تجتاز كل فاتورة مورد تتجاوز قيمتها 25,000 ريال سعودي التحقق الثلاثي الآلي بمطابقة سعر أمر الشراء, وكمية سند استلام المستودع, وبصمة ملف XML لفاتورة المرحلة الثانية من هيئة الزكاة والضريبة. وأي فروقات سعرية تتجاوز 2.0% أو نقص في الكمية تفعل حظر سداد تلقائي (الرمز R) يحال لمالية المشتريات للاعتماد الاستثنائي.", "metrics": {"en_cl100k": 83, "en_o200k": 81, "ar_raw_cl100k": 277, "ar_raw_o200k": 138, "ar_safe_cl100k": 246, "ar_safe_o200k": 124, "ar_agg_cl100k": 246, "ar_agg_o200k": 124, "tax_cl100k": 3.3373, "tax_o200k": 1.7037, "safe_cl100k_pct": 11.19, "safe_o200k_pct": 10.14}, "json_payload_ar": {"رقم_الفاتورة": "ZAT-٢٠٢٦-٨٨٤١٠", "تاريخ_الإصدار": "٢٠٢٦-١١-١٢", "تاريخ_الاستحقاق": "٢٠٢٦-١٢-٢٧", "اسم_المورد": "شركة الريـــاض للأتمتة الصناعية", "الرقم_الضريبي": "٣١٠٤٨٢٩١٠٤٠٠٠٠٣", "رقم_أمر_الشراء": "PO-٤٥٠٠٩١٨٢٢", "مركز_التكلفة": "CC-MFG-04", "العملة": "ريال سعودي", "المبلغ_قبل_الضريبة": "١٢٠٬٠٠٠٫٠٠", "نسبة_الضريبة": "١٥٪", "ضريبة_القيمة_المضافة": "١٨٬٠٠٠٫٠٠", "المبلغ_الإجمالي": "١٣٨٬٠٠٠٫٠٠", "حالة_الاعتماد": "بانتظار_المطابقة_الثلاثية", "بنود_الفاتورة": [{"رمز_الصنف": "PLC-S7-1500", "الكمية": "١٢", "سعر_الوحدة": "٧٬٥٠٠٫٠", "الإجمالي_الفرعي": "٩٠٬٠٠٠٫٠"}, {"رمز_الصنف": "HMI-TP1200", "الكمية": "١٠", "سعر_الوحدة": "٣٬٠٠٠٫٠", "الإجمالي_الفرعي": "٣٠٬٠٠٠٫٠"}]}}, {"doc_id": "erp_02", "vertical": "erp_rag_chunks", "vertical_label_en": "ERP RAG Chunks & ReAct JSON Payloads (SAP / ZATCA)", "vertical_label_ar": "مقاطع أنظمة ERP وبيانات JSON لوكلاء الذكاء الاصطناعي", "title_en": "HR Annual Leave & Saudi End-of-Service Indemnity Policy Chunk", "title_ar": "سياسة الإجازة السنوية ومكافأة نهاية الخدمة (نظام العمل السعودي)", "region": "Saudi Arabia (HR Policy)", "english": "HR Knowledge Base — Annual Leave and End-of-Service Gratuity: Full-time employees accrue 21 paid calendar days of annual leave per year, increasing to 30 calendar days after five consecutive years of service under Article 109 of Saudi Labor Law. End-of-service award accrues at half a month's wage per year for the first 5 years and a full month's wage for each subsequent year.", "arabic_raw": "‏قاعدة معرفة الموارد البشرية — الإجازة السنوية ومكافأة نهاية الخدمة:   يَسْتَحِقُّ الموظف بدوام كامل إجازة سنوية مدفوعة الأجر مدتها ٢١ يوماً تقويمياً عن كل سنة، وتُزاد إلى ٣٠ يوماً بعد إتمام خمس سنوات خدمة متصلة وفق المادة ١٠٩ من نظام العمل السعودي. وتُحتسب مكافأة نهاية الخدمة بأجر نصف شهر عن كل سنة من السنوات الخمس الأولى، وأجر شهر كامل عن كل سنة تالية.", "arabic_safe": "قاعدة معرفة الموارد البشرية — الإجازة السنوية ومكافأة نهاية الخدمة: يستحق الموظف بدوام كامل إجازة سنوية مدفوعة الأجر مدتها 21 يوما تقويميا عن كل سنة، وتزاد إلى 30 يوما بعد إتمام خمس سنوات خدمة متصلة وفق المادة 109 من نظام العمل السعودي. وتحتسب مكافأة نهاية الخدمة بأجر نصف شهر عن كل سنة من السنوات الخمس الأولى، وأجر شهر كامل عن كل سنة تالية.", "arabic_aggressive": "قاعدة معرفة الموارد البشرية - الإجازة السنوية ومكافأة نهاية الخدمة: يستحق الموظف بدوام كامل إجازة سنوية مدفوعة الأجر مدتها 21 يوما تقويميا عن كل سنة, وتزاد إلى 30 يوما بعد إتمام خمس سنوات خدمة متصلة وفق المادة 109 من نظام العمل السعودي. وتحتسب مكافأة نهاية الخدمة بأجر نصف شهر عن كل سنة من السنوات الخمس الأولى, وأجر شهر كامل عن كل سنة تالية.", "metrics": {"en_cl100k": 82, "en_o200k": 79, "ar_raw_cl100k": 266, "ar_raw_o200k": 120, "ar_safe_cl100k": 237, "ar_safe_o200k": 103, "ar_agg_cl100k": 237, "ar_agg_o200k": 103, "tax_cl100k": 3.2439, "tax_o200k": 1.519, "safe_cl100k_pct": 10.9, "safe_o200k_pct": 14.17}, "json_payload_ar": {"رقم_الموظف": "EMP-١٠٤٨٢", "اسم_الموظف": "طارق القحطاني", "الإدارة": "تحليلات سلسلة الإمداد", "المسمى_الوظيفي": "أخصائي أول تخطيط الطلب", "تاريخ_التعيين": "٢٠٢٠-٠٣-٠١", "نوع_الإجازة": "إجازة سنوية", "تاريخ_البداية": "٢٠٢٦-١٢-٢٠", "تاريخ_النهاية": "٢٠٢٧-٠١-٠٣", "عدد_الأيام": "١٥", "رصيد_الإجازات": "٢٨", "مكافأة_نهاية_الخدمة": "٩٢٬٥٠٠٫٠", "حالة_الاعتماد": "مُعْتَمَد"}}];
+    const ARABIC_KEY_MAP = {"رقم_الفاتورة": "invoice_id", "تاريخ_الفاتورة": "invoice_date", "تاريخ_الإصدار": "issue_date", "تاريخ_الاستحقاق": "due_date", "اسم_المورد": "vendor_name", "رقم_المورد": "vendor_id", "الرقم_الضريبي": "vat_number", "اسم_العميل": "customer_name", "رقم_العميل": "customer_id", "الفرع": "branch", "مركز_التكلفة": "cost_center", "رقم_أمر_الشراء": "po_number", "المبلغ_قبل_الضريبة": "subtotal", "ضريبة_القيمة_المضافة": "vat_amount", "نسبة_الضريبة": "vat_rate", "المبلغ_الإجمالي": "total_amount", "العملة": "currency", "حالة_السداد": "payment_status", "حالة_الاعتماد": "approval_status", "طريقة_الدفع": "payment_method", "بنود_الفاتورة": "line_items", "رمز_الصنف": "sku", "وصف_الصنف": "item_desc", "الكمية": "qty", "سعر_الوحدة": "unit_price", "الإجمالي_الفرعي": "line_total", "المستودع_المصدر": "source_wh", "المستودع_الوجهة": "target_wh", "رقم_أمر_التحويل": "transfer_id", "الرصيد_المتاح": "available_qty", "حد_إعادة_الطلب": "reorder_point", "الملاحظات": "notes", "ملاحظات": "notes", "رقم_الموظف": "employee_id", "اسم_الموظف": "employee_name", "الإدارة": "department", "المسمى_الوظيفي": "job_title", "تاريخ_التعيين": "hire_date", "الراتب_الأساسي": "base_salary", "بدل_السكن": "housing_allowance", "بدل_النقل": "transport_allowance", "الاستقطاعات": "deductions", "صافي_الراتب": "net_salary", "نوع_الإجازة": "leave_type", "تاريخ_البداية": "start_date", "تاريخ_النهاية": "end_date", "عدد_الأيام": "days", "رصيد_الإجازات": "leave_balance", "مكافأة_نهاية_الخدمة": "eos_gratuity", "نظام_حماية_الأجور": "wps_batch", "رقم_الأصل": "asset_id", "فئة_الأصل": "asset_class", "القيمة_الدفترية": "book_value", "الإهلاك_المتراكم": "accum_depr", "العمر_الإنتاجي_بالسنوات": "useful_life_yrs", "السجل_التجاري": "cr_number", "شهادة_الزكاة": "zakat_cert", "الحساب_البنكي_آيبان": "iban", "تصنيف_المخاطر": "risk_tier", "حالة_التحقق": "kyc_status", "اسم_الأداة": "tool_name", "معاملات_الاستدعاء": "tool_args", "نتيجة_التنفيذ": "tool_result", "معرف_الجلسة": "session_id", "رقم_التذكرة": "ticket_id", "الأولوية": "priority", "الحالة": "status", "القناة": "channel", "ملخص_المشكلة": "summary", "الفريق_المسؤول": "assigned_team", "مستوى_الخدمة_بالساعات": "sla_hours", "التاريخ_والوقت": "timestamp", "الخطوة_التالية": "next_action", "السبب": "reason", "المعتمد": "approver", "المرفقات": "attachments", "رمز_الاستجابة": "status_code"};
+
+    let currentLang = "en";
+    let activeVertical = "all";
+    let activeCcy = "USD";
+
+    const FX = BENCH.metadata.fx_rates;
+    const CCY_PREFIX = { USD: "$", SAR: "SAR ", AED: "AED ", QAR: "QAR ", EGP: "EGP " };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function fmtMoney(usdVal, ccy) {
+      const v = usdVal * FX[ccy];
+      return CCY_PREFIX[ccy] + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = lang === "ar" ? "English / EN" : "العربية / AR";
+      document.querySelectorAll("[data-en][data-ar]").forEach((el) => {
+        el.textContent = el.getAttribute(lang === "ar" ? "data-ar" : "data-en");
+      });
+      renderVerticalTable();
+      renderSampleDropdown();
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    // Tab 1: Vertical Filter & Table
+    function renderVerticalFilters() {
+      const bar = document.getElementById("verticalFilterBar");
+      bar.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "chip" + (activeVertical === "all" ? " active" : "");
+      allBtn.textContent = currentLang === "ar" ? "كل القطاعات (٦٠ وثيقة)" : "All 6 Verticals (60 Docs)";
+      allBtn.onclick = () => { activeVertical = "all"; renderVerticalFilters(); renderVerticalTable(); renderSampleDropdown(); };
+      bar.appendChild(allBtn);
+
+      Object.values(BENCH.by_vertical).forEach((v) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (activeVertical === v.vertical ? " active" : "");
+        b.textContent = currentLang === "ar" ? v.label_ar.split(" (")[0] : v.short_en;
+        b.onclick = () => { activeVertical = v.vertical; renderVerticalFilters(); renderVerticalTable(); renderSampleDropdown(); };
+        bar.appendChild(b);
+      });
+    }
+
+    function renderVerticalTable() {
+      const tbody = document.getElementById("verticalTableBody");
+      tbody.innerHTML = "";
+      const rows = Object.values(BENCH.by_vertical).filter((v) => activeVertical === "all" || v.vertical === activeVertical);
+      rows.forEach((v) => {
+        const tr = document.createElement("tr");
+        const label = currentLang === "ar" ? v.label_ar : v.label_en;
+        tr.innerHTML =
+          `<td><strong>${label}</strong></td>` +
+          `<td class="mono c-rose"><strong>${v.ratios.cl100k_tax_multiplier_raw.toFixed(2)}x</strong></td>` +
+          `<td class="mono c-amber"><strong>${v.ratios.o200k_tax_multiplier_raw.toFixed(2)}x</strong></td>` +
+          `<td class="mono">${v.ratios.utf8_byte_ratio_raw.toFixed(2)}x</td>` +
+          `<td class="mono c-teal">-${v.optimizer_savings_pct.safe_cl100k_saved_pct.toFixed(2)}% / -${v.optimizer_savings_pct.safe_o200k_saved_pct.toFixed(2)}%</td>` +
+          `<td class="mono c-emerald">-${v.optimizer_savings_pct.aggressive_cl100k_saved_pct.toFixed(2)}% / -${v.optimizer_savings_pct.aggressive_o200k_saved_pct.toFixed(2)}%</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderSampleDropdown() {
+      const sel = document.getElementById("sampleDocSelect");
+      const filtered = SAMPLES.filter((s) => activeVertical === "all" || s.vertical === activeVertical);
+      sel.innerHTML = "";
+      filtered.forEach((s, idx) => {
+        const opt = document.createElement("option");
+        opt.value = s.doc_id;
+        opt.textContent = `${s.doc_id} — ${currentLang === "ar" ? s.title_ar : s.title_en} (${s.region})`;
+        sel.appendChild(opt);
+      });
+      if (filtered.length > 0) renderSampleInspector(filtered[0].doc_id);
+    }
+
+    function renderSampleInspector(docId) {
+      const doc = SAMPLES.find((s) => s.doc_id === docId) || SAMPLES[0];
+      const m = doc.metrics;
+      document.getElementById("sampleDocMeta").innerHTML =
+        `<span class="chip">EN: ${m.en_cl100k} cl100k · ${m.en_o200k} o200k</span>` +
+        `<span class="chip" style="border-color:rgba(244,63,94,0.5);color:#fda4af;">AR Raw: ${m.ar_raw_cl100k} cl100k (${m.tax_cl100k.toFixed(2)}x) · ${m.ar_raw_o200k} o200k (${m.tax_o200k.toFixed(2)}x)</span>` +
+        `<span class="chip" style="border-color:rgba(20,184,166,0.5);color:#5eead4;">AR Safe: ${m.ar_safe_cl100k} cl100k (-${m.safe_cl100k_pct.toFixed(2)}%) · ${m.ar_safe_o200k} o200k (-${m.safe_o200k_pct.toFixed(2)}%)</span>`;
+      document.getElementById("inspEn").textContent = doc.english;
+      document.getElementById("inspArRaw").textContent = doc.arabic_raw;
+      document.getElementById("inspArOpt").textContent = doc.arabic_safe;
+    }
+
+    document.getElementById("sampleDocSelect").addEventListener("change", (e) => renderSampleInspector(e.target.value));
+
+    // Tab 2: Exact JS Mirror of arabic_token_tax.optimizer
+    const EASTERN_MAP = {
+      "\u0660":"0","\u0661":"1","\u0662":"2","\u0663":"3","\u0664":"4",
+      "\u0665":"5","\u0666":"6","\u0667":"7","\u0668":"8","\u0669":"9",
+      "\u06f0":"0","\u06f1":"1","\u06f2":"2","\u06f3":"3","\u06f4":"4",
+      "\u06f5":"5","\u06f6":"6","\u06f7":"7","\u06f8":"8","\u06f9":"9",
+      "\u066b":".","\u066c":",","\u066a":"%"
+    };
+    const PUNCT_MAP = {
+      "\u060c":",","\u061b":";","\u061f":"?","\u00ab":'"',"\u00bb":'"',
+      "\u201c":'"',"\u201d":'"',"\u2018":"'","\u2019":"'","\u2013":"-","\u2014":"-","\u2026":"..."
+    };
+    const ALEF_MAP = { "\u0622":"\u0627","\u0623":"\u0627","\u0625":"\u0627","\u0671":"\u0627" };
+
+    function jsNormalizeEastern(s) {
+      return s.replace(/[\u0660-\u0669\u06f0-\u06f9\u066a-\u066c]/g, (c) => EASTERN_MAP[c] || c);
+    }
+    function jsStripTatweelBidi(s) {
+      let out = s.replace(/[\u0640\u061c\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]+/g, "");
+      out = out.replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, " ");
+      out = out.replace(/\r\n|\r/g, "\n");
+      out = out.split("\n").map((l) => l.replace(/[ \t]{2,}/g, " ").trim()).join("\n");
+      return out.replace(/\n{3,}/g, "\n\n").trim();
+    }
+    function jsStripTashkeel(s) {
+      return s.replace(/[\u0610-\u061a\u064b-\u065f\u0670]+/g, "");
+    }
+    function jsOptimizeText(s, mode, normalizeAlef) {
+      if (!s) return "";
+      let out = s.replace(/[\ufb50-\ufdff\ufe70-\ufeff]+/g, (m) => m.normalize("NFKC"));
+      out = jsStripTatweelBidi(out);
+      out = jsNormalizeEastern(out);
+      out = jsStripTashkeel(out);
+      if (mode === "aggressive") {
+        out = out.replace(/[\u060c\u061b\u061f\u00ab\u00bb\u201c\u201d\u2018\u2019\u2013\u2014\u2026]/g, (c) => PUNCT_MAP[c] || c);
+        out = out.replace(/\u0671/g, "\u0627");
+        if (normalizeAlef) out = out.replace(/[\u0622\u0623\u0625\u0671]/g, (c) => ALEF_MAP[c] || c);
+        out = out.replace(/([\u0621-\u063a\u0641-\u064a])\1{2,}/g, "$1");
+        out = out.replace(/([?!])\1+/g, "$1");
+        out = out.replace(/[ \t]+([,;:.?!])/g, "$1");
+        out = out.replace(/([(\[])[ \t]+/g, "$1");
+        out = out.replace(/[ \t]+([)\]])/g, "$1");
+        out = out.replace(/[ \t]{2,}/g, " ").trim();
+      }
+      return out;
+    }
+
+    function jsOptimizeJsonNode(node, mode, normalizeAlef) {
+      if (Array.isArray(node)) return node.map((x) => jsOptimizeJsonNode(x, mode, normalizeAlef));
+      if (node && typeof node === "object") {
+        const res = {};
+        for (const [k, v] of Object.entries(node)) {
+          const cleanK = jsOptimizeText(k, "safe", false);
+          const mappedK = ARABIC_KEY_MAP[k] || ARABIC_KEY_MAP[cleanK] || cleanK;
+          res[mappedK] = jsOptimizeJsonNode(v, mode, normalizeAlef);
+        }
+        return res;
+      }
+      if (typeof node === "string") return jsOptimizeText(node, mode, normalizeAlef);
+      return node;
+    }
+
+    // Calibrated cl100k_base & o200k_base estimator grounded in our 60-doc real tiktoken telemetry
+    function estimateTokens(text) {
+      if (!text) return { cl100k: 0, o200k: 0 };
+      let cl = 0, o2 = 0;
+      // Count explicit \u06xx escape sequences (Python default ensure_ascii trap)
+      const escMatches = text.match(/\\u[0-9a-fA-F]{4}/g) || [];
+      const stripped = text.replace(/\\u[0-9a-fA-F]{4}/g, "");
+      cl += escMatches.length * 3.05;
+      o2 += escMatches.length * 3.05;
+
+      // Artifacts that always split into individual/multi-byte tokens
+      const bidiTatweel = (stripped.match(/[\u0640\u061c\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g) || []).length;
+      const tashkeel = (stripped.match(/[\u0610-\u061a\u064b-\u065f\u0670]/g) || []).length;
+      const easternDigits = (stripped.match(/[\u0660-\u0669\u06f0-\u06f9\u066a-\u066c]/g) || []).length;
+      const arPunct = (stripped.match(/[\u060c\u061b\u061f\u00ab\u00bb]/g) || []).length;
+      cl += bidiTatweel * 1.45 + tashkeel * 1.35 + easternDigits * 1.65 + arPunct * 1.15;
+      o2 += bidiTatweel * 1.10 + tashkeel * 1.05 + easternDigits * 0.95 + arPunct * 0.85;
+
+      // Base Arabic letters vs ASCII/Latin spans
+      const arLetters = (stripped.match(/[\u0621-\u063a\u0641-\u064a]/g) || []).length;
+      const asciiNums = (stripped.match(/[0-9]+/g) || []).reduce((acc, n) => acc + Math.ceil(n.length / 3), 0);
+      const latinWords = (stripped.match(/[A-Za-z_]+/g) || []).reduce((acc, w) => acc + Math.max(1, Math.ceil(w.length / 4.2)), 0);
+      const punctSpaces = (stripped.match(/[{}\[\]:,"'.;?!\-\/]/g) || []).length;
+
+      cl += arLetters * 0.72 + asciiNums * 1.0 + latinWords * 1.12 + punctSpaces * 0.58;
+      o2 += arLetters * 0.345 + asciiNums * 1.0 + latinWords * 1.08 + punctSpaces * 0.52;
+      return { cl100k: Math.max(1, Math.round(cl)), o200k: Math.max(1, Math.round(o2)) };
+    }
+
+    const PRESETS = {
+      contract: SAMPLES.find((s) => s.doc_id === "con_02").arabic_raw,
+      finance: SAMPLES.find((s) => s.doc_id === "fin_01").arabic_raw,
+      whatsapp: SAMPLES.find((s) => s.doc_id === "sup_01").arabic_raw,
+      health: SAMPLES.find((s) => s.doc_id === "hlt_01").arabic_raw,
+      json: JSON.stringify(SAMPLES.find((s) => s.json_payload_ar).json_payload_ar, null, 2)
+    };
+
+    function runLiveOptimizer() {
+      const raw = document.getElementById("optInput").value;
+      const mode = document.getElementById("optMode").value;
+      const normAlef = document.getElementById("optAlefToggle").checked;
+      let out = "";
+
+      if (mode === "json") {
+        try {
+          const parsed = JSON.parse(raw);
+          out = JSON.stringify(jsOptimizeJsonNode(parsed, "safe", normAlef));
+        } catch (_) {
+          out = jsOptimizeText(raw, "safe", normAlef);
+        }
+      } else {
+        out = jsOptimizeText(raw, mode, normAlef);
+      }
+
+      document.getElementById("optOutput").value = out;
+      const enc = new TextEncoder();
+      const bIn = enc.encode(raw).length;
+      const bOut = enc.encode(out).length;
+      const bPct = bIn > 0 ? ((bIn - bOut) / bIn * 100) : 0;
+
+      const tIn = estimateTokens(raw);
+      const tOut = estimateTokens(out);
+      const clPct = tIn.cl100k > 0 ? ((tIn.cl100k - tOut.cl100k) / tIn.cl100k * 100) : 0;
+      const o2Pct = tIn.o200k > 0 ? ((tIn.o200k - tOut.o200k) / tIn.o200k * 100) : 0;
+
+      const dCnt = (raw.match(/[\u0660-\u0669\u06f0-\u06f9\u066a-\u066c]/g) || []).length;
+      const tbCnt = (raw.match(/[\u0640\u061c\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g) || []).length;
+      const tkCnt = (raw.match(/[\u0610-\u061a\u064b-\u065f\u0670]/g) || []).length;
+
+      document.getElementById("optBytesSaved").textContent = (bPct >= 0 ? "-" : "+") + Math.abs(bPct).toFixed(1) + "%";
+      document.getElementById("optBytesDetail").textContent = `${bIn.toLocaleString()} B -> ${bOut.toLocaleString()} B`;
+      document.getElementById("optClSaved").textContent = (clPct >= 0 ? "-" : "+") + Math.abs(clPct).toFixed(1) + "%";
+      document.getElementById("optClDetail").textContent = `~${tIn.cl100k} -> ~${tOut.cl100k} tokens`;
+      document.getElementById("optO2Saved").textContent = (o2Pct >= 0 ? "-" : "+") + Math.abs(o2Pct).toFixed(1) + "%";
+      document.getElementById("optO2Detail").textContent = `~${tIn.o200k} -> ~${tOut.o200k} tokens`;
+      document.getElementById("optArtifacts").textContent = String(dCnt + tbCnt + tkCnt);
+      document.getElementById("optArtifactsDetail").textContent = `${dCnt} digits · ${tbCnt} tatweel/BiDi · ${tkCnt} tashkeel`;
+    }
+
+    document.querySelectorAll("#samplePresetsRow .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        document.getElementById("optInput").value = PRESETS[key];
+        document.getElementById("optMode").value = key === "json" ? "json" : "safe";
+        runLiveOptimizer();
+      });
+    });
+    ["optInput", "optMode", "optAlefToggle"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", runLiveOptimizer);
+      document.getElementById(id).addEventListener("change", runLiveOptimizer);
+    });
+    document.getElementById("copyOptBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(document.getElementById("optOutput").value); } catch (_) {}
+      showToast(currentLang === "ar" ? "تم نسخ النص المُحسَّن!" : "Copied optimized output!");
+    });
+
+    // Tab 3: GCC & Egypt Monthly Cost Calculator (Exact linear scaling from 100K empirical run)
+    function updateCalculator() {
+      const vol = parseInt(document.getElementById("volSlider").value, 10);
+      const tierId = document.getElementById("tierSelect").value;
+      const includeEsc = document.getElementById("escapedJsonToggle").checked;
+      document.getElementById("volLabel").textContent = vol.toLocaleString("en-US");
+
+      const base100k = BENCH.enterprise_cost_simulation["100000_workflows_per_month"].tiers[tierId];
+      const scale = vol / 100000.0;
+
+      const enUsd = base100k.monthly_cost.english.USD * scale;
+      const rawUsd = (includeEsc ? base100k.monthly_cost.arabic_default_escaped_json.USD : base100k.monthly_cost.arabic_raw.USD) * scale;
+      const optUsd = base100k.monthly_cost.arabic_opt_aggressive.USD * scale;
+      const wasteYrUsd = (rawUsd - enUsd) * 12.0;
+      const saveMoUsd = rawUsd - optUsd;
+      const saveYrUsd = saveMoUsd * 12.0;
+      const savePct = rawUsd > 0 ? (saveMoUsd / rawUsd * 100) : 0;
+
+      document.getElementById("calcRawMo").textContent = fmtMoney(rawUsd, activeCcy);
+      document.getElementById("calcEnCompare").textContent = `EN Baseline: ${fmtMoney(enUsd, activeCcy)}/mo`;
+      document.getElementById("calcWasteYr").textContent = fmtMoney(wasteYrUsd, activeCcy);
+      document.getElementById("calcSaveMo").textContent = fmtMoney(saveMoUsd, activeCcy);
+      document.getElementById("calcSavePct").textContent = `-${savePct.toFixed(2)}% vs baseline`;
+      document.getElementById("calcSaveYr").textContent = fmtMoney(saveYrUsd, activeCcy);
+      document.getElementById("calcOptMo").textContent = `Optimized: ${fmtMoney(optUsd, activeCcy)}/mo`;
+
+      document.getElementById("barRawLbl").textContent = fmtMoney(rawUsd, activeCcy);
+      document.getElementById("barOptLbl").textContent = fmtMoney(optUsd, activeCcy);
+      document.getElementById("barEnLbl").textContent = fmtMoney(enUsd, activeCcy);
+      document.getElementById("barRaw").style.width = "100%";
+      document.getElementById("barOpt").style.width = Math.max(4, (optUsd / rawUsd) * 100).toFixed(1) + "%";
+      document.getElementById("barEn").style.width = Math.max(4, (enUsd / rawUsd) * 100).toFixed(1) + "%";
+
+      const tbody = document.getElementById("calcAllCcyBody");
+      tbody.innerHTML = "";
+      Object.entries(FX).forEach(([ccy, rate]) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          `<td><strong>${ccy}</strong></td>` +
+          `<td class="mono">${rate}</td>` +
+          `<td class="mono">${fmtMoney(rawUsd, ccy)}</td>` +
+          `<td class="mono c-teal"><strong>${fmtMoney(saveMoUsd, ccy)}</strong></td>` +
+          `<td class="mono c-emerald"><strong>${fmtMoney(saveYrUsd, ccy)}</strong></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("volSlider").addEventListener("input", updateCalculator);
+    document.getElementById("tierSelect").addEventListener("change", updateCalculator);
+    document.getElementById("escapedJsonToggle").addEventListener("change", updateCalculator);
+    document.querySelectorAll(".vol-preset").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".vol-preset").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        document.getElementById("volSlider").value = b.getAttribute("data-vol");
+        updateCalculator();
+      });
+    });
+    document.querySelectorAll("#ccyTabs .ccy-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#ccyTabs .ccy-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeCcy = b.getAttribute("data-ccy");
+        updateCalculator();
+      });
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "ar" : "en");
+      renderVerticalFilters();
+    });
+    document.getElementById("copyBibBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(document.getElementById("bibtexBlock").textContent); } catch (_) {}
+      showToast(currentLang === "ar" ? "تم نسخ BibTeX!" : "Copied BibTeX!");
+    });
+
+    // Init
+    renderVerticalFilters();
+    renderVerticalTable();
+    renderSampleDropdown();
+    document.getElementById("optInput").value = PRESETS.contract;
+    runLiveOptimizer();
+    updateCalculator();
+  </script>
+</body>
+</html>

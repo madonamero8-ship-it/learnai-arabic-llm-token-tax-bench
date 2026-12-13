@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Arabic LLM Token Tax Across 6 MENA Enterprise Verticals (2026)">
+  <defs>
+    <style>
+      .t-title { font: 700 21px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #0B1F3A; }
+      .t-sub { font: 500 13px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #475569; }
+      .t-axis { font: 600 12px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #334155; }
+      .t-tick { font: 500 11.5px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; fill: #64748B; }
+      .t-val { font: 700 12px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+      .t-leg { font: 600 12.5px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #1E293B; }
+      .t-foot { font: 500 11px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #64748B; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0B1F3A"/>
+  <text x="36" y="42" class="t-title">Arabic LLM Token Tax Across 6 MENA Enterprise Verticals (2026)</text>
+  <text x="36" y="64" class="t-sub">Exact OpenAI tiktoken v0.14.0 multiplier vs. semantically identical English baseline (1.00x = parity · 60 paired docs)</text>
+  <rect x="36" y="81" width="14" height="14" rx="3" fill="#0B1F3A"/>
+  <text x="58" y="93" class="t-leg">cl100k_base (GPT-4 / text-embedding-3) · Overall 3.40x</text>
+  <rect x="465" y="81" width="14" height="14" rx="3" fill="#0D9488"/>
+  <text x="487" y="93" class="t-leg">o200k_base (GPT-4o / o1 / o3 / GPT-4.1) · Overall 1.66x</text>
+  <line x1="235.0" y1="122" x2="235.0" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="235.0" y="498" text-anchor="middle" class="t-tick">0.0x</text>
+  <line x1="379.4" y1="122" x2="379.4" y2="478" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="379.4" y="498" text-anchor="middle" class="t-tick" fill="#DC2626">1.0x (EN)</text>
+  <line x1="523.9" y1="122" x2="523.9" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="523.9" y="498" text-anchor="middle" class="t-tick">2.0x</text>
+  <line x1="668.3" y1="122" x2="668.3" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="668.3" y="498" text-anchor="middle" class="t-tick">3.0x</text>
+  <line x1="812.8" y1="122" x2="812.8" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="812.8" y="498" text-anchor="middle" class="t-tick">4.0x</text>
+  <line x1="885.0" y1="122" x2="885.0" y2="478" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="885.0" y="498" text-anchor="middle" class="t-tick">4.5x</text>
+  <rect x="36" y="125.0" width="888" height="53.3" rx="6" fill="#F8FAFC"/>
+  <text x="221" y="149.7" text-anchor="end" class="t-axis">Financial Filings</text>
+  <text x="221" y="165.7" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="131.7" width="488.7" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="731.7" y="145.2" class="t-val" fill="#0B1F3A">3.38x</text>
+  <rect x="235" y="153.7" width="223.3" height="18" rx="4" fill="#0D9488"/>
+  <text x="466.3" y="167.2" class="t-val" fill="#0D9488">1.55x</text>
+  <text x="221" y="209.0" text-anchor="end" class="t-axis">Regulatory &amp; PDPL</text>
+  <text x="221" y="225.0" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="191.0" width="541.3" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="784.3" y="204.5" class="t-val" fill="#0B1F3A">3.75x</text>
+  <rect x="235" y="213.0" width="254.3" height="18" rx="4" fill="#0D9488"/>
+  <text x="497.3" y="226.5" class="t-val" fill="#0D9488">1.76x</text>
+  <rect x="36" y="243.7" width="888" height="53.3" rx="6" fill="#F8FAFC"/>
+  <text x="221" y="268.3" text-anchor="end" class="t-axis">Commercial Contracts</text>
+  <text x="221" y="284.3" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="250.3" width="592.8" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="835.8" y="263.8" class="t-val" fill="#0B1F3A">4.10x</text>
+  <rect x="235" y="272.3" width="283.9" height="18" rx="4" fill="#0D9488"/>
+  <text x="526.9" y="285.8" class="t-val" fill="#0D9488">1.97x</text>
+  <text x="221" y="327.7" text-anchor="end" class="t-axis">WhatsApp &amp; CRM</text>
+  <text x="221" y="343.7" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="309.7" width="467.0" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="710.0" y="323.2" class="t-val" fill="#0B1F3A">3.23x</text>
+  <rect x="235" y="331.7" width="233.0" height="18" rx="4" fill="#0D9488"/>
+  <text x="476.0" y="345.2" class="t-val" fill="#0D9488">1.61x</text>
+  <rect x="36" y="362.3" width="888" height="53.3" rx="6" fill="#F8FAFC"/>
+  <text x="221" y="387.0" text-anchor="end" class="t-axis">Healthcare Claims</text>
+  <text x="221" y="403.0" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="369.0" width="407.6" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="650.6" y="382.5" class="t-val" fill="#0B1F3A">2.82x</text>
+  <rect x="235" y="391.0" width="219.4" height="18" rx="4" fill="#0D9488"/>
+  <text x="462.4" y="404.5" class="t-val" fill="#0D9488">1.52x</text>
+  <text x="221" y="446.3" text-anchor="end" class="t-axis">ERP &amp; Agent JSON</text>
+  <text x="221" y="462.3" text-anchor="end" class="t-tick">10 paired docs</text>
+  <rect x="235" y="428.3" width="487.6" height="18" rx="4" fill="#0B1F3A"/>
+  <text x="730.6" y="441.8" class="t-val" fill="#0B1F3A">3.38x</text>
+  <rect x="235" y="450.3" width="237.1" height="18" rx="4" fill="#0D9488"/>
+  <text x="480.1" y="463.8" class="t-val" fill="#0D9488">1.64x</text>
+  <line x1="36" y1="522" x2="924" y2="522" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="544" class="t-foot">Source: Empirical tiktoken v0.14.0 benchmark (results/benchmark_2026.json). Higher bar = higher Arabic token overhead vs English.</text>
+  <text x="924" y="544" text-anchor="end" class="t-foot">Learn AI Academy · Eng. Ibrahim Elghazaly · tantajobs.com</text>
+</svg>

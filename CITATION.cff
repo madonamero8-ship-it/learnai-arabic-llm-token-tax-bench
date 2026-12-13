@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you cite Arabic LLM Token Tax & Enterprise Cost Benchmark 2026 in research, articles, or engineering architecture docs, please cite it using the metadata below."
+type: software
+title: "Arabic LLM Token Tax & Enterprise Cost Benchmark 2026: Empirical cl100k_base & o200k_base Measurements Across 60 Bilingual Enterprise Documents and a Zero-Dependency Production Optimizer"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: MIT
+authors:
+  - family-names: "Elghazaly"
+    given-names: "Ibrahim"
+    affiliation: "ELARABY Group & Learn AI Academy"
+    website: "https://tantajobs.com"
+repository-code: "https://github.com/madonamero8-ship-it/learnai-arabic-llm-token-tax-bench"
+url: "https://arabic-token-tax-bench.madonamero8.workers.dev"
+preferred-citation:
+  type: software
+  title: "Arabic LLM Token Tax & Enterprise Cost Benchmark 2026"
+  authors:
+    - family-names: "Elghazaly"
+      given-names: "Ibrahim"
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/madonamero8-ship-it/learnai-arabic-llm-token-tax-bench"
+keywords:
+  - arabic-nlp
+  - llm
+  - tiktoken
+  - tokenization
+  - rag
+  - ai-agents
+  - benchmark
+  - finops
+  - saudi-arabia
+  - mena-ai
+abstract: >-
+  Empirical 60-document paired English/Arabic enterprise tokenization benchmark
+  measured with official OpenAI tiktoken (cl100k_base and o200k_base) across
+  six GCC and MENA enterprise verticals (financial disclosures, regulatory
+  compliance, commercial contracts, WhatsApp/CRM customer support, healthcare
+  claims, and ERP/RAG JSON tool payloads), accompanied by a zero-dependency
+  Python Arabic token optimizer and multi-currency (USD, SAR, AED, QAR, EGP)
+  LLM FinOps cost model.

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "learnai-arabic-llm-token-tax-bench"
+version = "1.0.0"
+description = "Arabic LLM Token Tax & Enterprise Cost Benchmark 2026: 60-document paired EN/AR empirical tiktoken (cl100k_base & o200k_base) benchmark, zero-dependency Arabic token optimizer, and GCC/Egypt FinOps cost model."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Eng. Ibrahim Elghazaly", email = "ibrahim@tantajobs.com"}
+]
+keywords = [
+  "arabic-nlp",
+  "llm",
+  "tiktoken",
+  "tokenization",
+  "rag",
+  "ai-agents",
+  "benchmark",
+  "finops",
+  "saudi-arabia",
+  "mena-ai",
+]
+dependencies = []
+
+[project.optional-dependencies]
+bench = [
+  "tiktoken>=0.7.0",
+]
+dev = [
+  "tiktoken>=0.7.0",
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+arabic-token-tax-bench = "arabic_token_tax.benchmark:main"
+arabic-token-optimize = "arabic_token_tax.optimizer:main"
+
+[project.urls]
+Homepage = "https://tantajobs.com"
+Repository = "https://github.com/madonamero8-ship-it/learnai-arabic-llm-token-tax-bench"
+LiveCalculator = "https://arabic-token-tax-bench.madonamero8.workers.dev"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["arabic_token_tax*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

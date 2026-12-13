@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="GCC &amp; Egypt Enterprise LLM Monthly Cost Savings (100K Workflows/Mo)">
+  <defs>
+    <style>
+      .t-title { font: 700 21px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #0B1F3A; }
+      .t-sub { font: 500 13px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #475569; }
+      .t-axis { font: 600 12px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #334155; }
+      .t-tick { font: 500 11.5px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; fill: #64748B; }
+      .t-val { font: 700 12px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+      .t-leg { font: 600 12.5px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #1E293B; }
+      .t-foot { font: 500 11px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #64748B; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0B1F3A"/>
+  <text x="36" y="42" class="t-title">GCC &amp; Egypt Enterprise LLM Monthly Cost Savings (100K Workflows/Mo)</text>
+  <text x="36" y="64" class="t-sub">Multi-turn RAG + ReAct Agent monthly spend: Raw Arabic vs. Optimized Arabic (Text + Compact ASCII-Key JSON)</text>
+  <rect x="36" y="81" width="14" height="14" rx="3" fill="#DC2626"/>
+  <text x="58" y="93" class="t-leg">Raw Arabic Monthly Spend (USD)</text>
+  <rect x="315" y="81" width="14" height="14" rx="3" fill="#0B1F3A"/>
+  <text x="337" y="93" class="t-leg">Optimized Arabic Spend (USD)</text>
+  <rect x="585" y="81" width="14" height="14" rx="3" fill="#0D9488"/>
+  <text x="607" y="93" class="t-leg">English Baseline Spend (USD)</text>
+  <line x1="225.0" y1="118" x2="225.0" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="225.0" y="369" text-anchor="middle" class="t-tick">$0</text>
+  <line x1="358.8" y1="118" x2="358.8" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="358.8" y="369" text-anchor="middle" class="t-tick">$3,225</text>
+  <line x1="492.5" y1="118" x2="492.5" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="492.5" y="369" text-anchor="middle" class="t-tick">$6,451</text>
+  <line x1="626.2" y1="118" x2="626.2" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="626.2" y="369" text-anchor="middle" class="t-tick">$9,676</text>
+  <line x1="760.0" y1="118" x2="760.0" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="760.0" y="369" text-anchor="middle" class="t-tick">$12,901</text>
+  <rect x="36" y="120.0" width="888" height="54.5" rx="6" fill="#F8FAFC"/>
+  <text x="211" y="145.2" text-anchor="end" class="t-axis">GPT-4-Turbo (cl100k)</text>
+  <text x="211" y="160.2" text-anchor="end" class="t-tick">$10.00 / $30.00 per 1M</text>
+  <rect x="225" y="127.2" width="477.7" height="12" rx="3" fill="#DC2626"/>
+  <rect x="225" y="141.2" width="388.1" height="12" rx="3" fill="#0B1F3A"/>
+  <rect x="225" y="155.2" width="140.4" height="12" rx="3" fill="#0D9488"/>
+  <rect x="774" y="127.2" width="144" height="40" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="846" y="144.2" text-anchor="middle" class="t-val" fill="#047857">Save $2,161/mo</text>
+  <text x="846" y="160.2" text-anchor="middle" class="t-tick" fill="#065F46">-18.8% vs Raw AR</text>
+  <text x="211" y="203.8" text-anchor="end" class="t-axis">Claude-Tier (cl100k)</text>
+  <text x="211" y="218.8" text-anchor="end" class="t-tick">$3.00 / $15.00 per 1M</text>
+  <rect x="225" y="185.8" width="179.1" height="12" rx="3" fill="#DC2626"/>
+  <rect x="225" y="199.8" width="147.3" height="12" rx="3" fill="#0B1F3A"/>
+  <rect x="225" y="213.8" width="52.6" height="12" rx="3" fill="#0D9488"/>
+  <rect x="774" y="185.8" width="144" height="40" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="846" y="202.8" text-anchor="middle" class="t-val" fill="#047857">Save $765/mo</text>
+  <text x="846" y="218.8" text-anchor="middle" class="t-tick" fill="#065F46">-17.7% vs Raw AR</text>
+  <rect x="36" y="237.0" width="888" height="54.5" rx="6" fill="#F8FAFC"/>
+  <text x="211" y="262.2" text-anchor="end" class="t-axis">GPT-4o / 4.1 (o200k)</text>
+  <text x="211" y="277.2" text-anchor="end" class="t-tick">$2.50 / $10.00 per 1M</text>
+  <rect x="225" y="244.2" width="66.9" height="12" rx="3" fill="#DC2626"/>
+  <rect x="225" y="258.2" width="55.0" height="12" rx="3" fill="#0B1F3A"/>
+  <rect x="225" y="272.2" width="39.0" height="12" rx="3" fill="#0D9488"/>
+  <rect x="774" y="244.2" width="144" height="40" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="846" y="261.2" text-anchor="middle" class="t-val" fill="#047857">Save $286/mo</text>
+  <text x="846" y="277.2" text-anchor="middle" class="t-tick" fill="#065F46">-17.8% vs Raw AR</text>
+  <text x="211" y="320.8" text-anchor="end" class="t-axis">GPT-4o-mini (o200k)</text>
+  <text x="211" y="335.8" text-anchor="end" class="t-tick">$0.15 / $0.60 per 1M</text>
+  <rect x="225" y="302.8" width="4.0" height="12" rx="3" fill="#DC2626"/>
+  <rect x="225" y="316.8" width="4.0" height="12" rx="3" fill="#0B1F3A"/>
+  <rect x="225" y="330.8" width="4.0" height="12" rx="3" fill="#0D9488"/>
+  <rect x="774" y="302.8" width="144" height="40" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="846" y="319.8" text-anchor="middle" class="t-val" fill="#047857">Save $17/mo</text>
+  <text x="846" y="335.8" text-anchor="middle" class="t-tick" fill="#065F46">-17.8% vs Raw AR</text>
+  <text x="36" y="396" class="t-leg">Monthly Savings by Regional Currency at 100K Workflows/Mo (Top: GPT-4-Turbo cl100k · Bottom: GPT-4o o200k)</text>
+  <rect x="36.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="48.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">USD · US Dollar</text>
+  <text x="48.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">$2,161</text>
+  <text x="48.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="48.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: $286/mo</text>
+  <rect x="216.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="228.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">SAR · Saudi Riyal</text>
+  <text x="228.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">SAR 8,105</text>
+  <text x="228.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="228.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: SAR 1,074/mo</text>
+  <rect x="396.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="408.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">AED · UAE Dirham</text>
+  <text x="408.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">AED 7,938</text>
+  <text x="408.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="408.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: AED 1,052/mo</text>
+  <rect x="576.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="588.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">QAR · Qatari Riyal</text>
+  <text x="588.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">QAR 7,867</text>
+  <text x="588.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="588.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: QAR 1,043/mo</text>
+  <rect x="756.0" y="408" width="168.0" height="98" rx="9" fill="#0B1F3A" />
+  <text x="768.0" y="430" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#93C5FD">EGP · Egyptian Pound</text>
+  <text x="768.0" y="457" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700" fill="#FFFFFF">EGP 106,987</text>
+  <text x="768.0" y="474" font-family="Inter, sans-serif" font-size="10.5" fill="#CBD5E1">GPT-4-Turbo / mo</text>
+  <text x="768.0" y="495" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5EEAD4">GPT-4o: EGP 14,182/mo</text>
+  <line x1="36" y1="522" x2="924" y2="522" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="544" class="t-foot">Workflow profile: 20 RAG chunks + 4 ReAct JSON payloads input, 5 chunks output per workflow. Public LLM API rates.</text>
+  <text x="924" y="544" text-anchor="end" class="t-foot">Learn AI Academy · Eng. Ibrahim Elghazaly · tantajobs.com</text>
+</svg>
